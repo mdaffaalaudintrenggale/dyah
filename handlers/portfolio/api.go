@@ -20,6 +20,7 @@ import (
 
 	"go.laravel.com/config"
 	"go.laravel.com/web"
+	"golang.org/x/crypto/bcrypt"
 )
 
 const (
@@ -52,11 +53,12 @@ type API struct {
 
 	// Supabase (opsional). Bila URL + secret key diisi, konten dan media
 	// disimpan di Supabase; bila tidak, tetap memakai file lokal.
-	supabaseURL string
-	supabaseKey string
-	bucket      string
-	httpClient  *http.Client
-	readClient  *http.Client
+	supabaseURL   string
+	supabaseKey   string
+	bucket        string
+	privateBucket string
+	httpClient    *http.Client
+	readClient    *http.Client
 
 	mu     sync.Mutex
 	tokens map[string]time.Time
@@ -81,15 +83,21 @@ func NewAPI(cfg *config.Config) *API {
 		bucket = "site-media"
 	}
 
+	privateBucket := strings.TrimSpace(env.String("SUPABASE_PRIVATE_BUCKET", "site-private"))
+	if privateBucket == "" {
+		privateBucket = "site-private"
+	}
+
 	return &API{
-		cfg:         cfg,
-		password:    password,
-		supabaseURL: strings.TrimRight(strings.TrimSpace(env.String("SUPABASE_URL", "")), "/"),
-		supabaseKey: strings.TrimSpace(secret),
-		bucket:      bucket,
-		httpClient:  &http.Client{Timeout: 45 * time.Second},
-		readClient:  &http.Client{Timeout: 6 * time.Second},
-		tokens:      make(map[string]time.Time),
+		cfg:           cfg,
+		password:      password,
+		supabaseURL:   strings.TrimRight(strings.TrimSpace(env.String("SUPABASE_URL", "")), "/"),
+		supabaseKey:   strings.TrimSpace(secret),
+		bucket:        bucket,
+		privateBucket: privateBucket,
+		httpClient:    &http.Client{Timeout: 45 * time.Second},
+		readClient:    &http.Client{Timeout: 6 * time.Second},
+		tokens:        make(map[string]time.Time),
 	}
 }
 
@@ -101,6 +109,185 @@ func (a *API) contentPath() string {
 	return a.cfg.App.StoragePath("content.json")
 }
 
+func (a *API) credentialsPath() string {
+	return a.cfg.App.StoragePath("admin.json")
+}
+
+type storedCredentials struct {
+	PasswordHash string `json:"passwordHash"`
+	UpdatedAt    string `json:"updatedAt,omitempty"`
+}
+
+// readPrivateObject mengambil berkas rahasia dari bucket privat Supabase.
+func (a *API) readPrivateObject(name string) ([]byte, bool, error) {
+	// Query unik mencegah CDN mengembalikan versi lama sesaat setelah sandi diubah.
+	cacheBust := strconv.FormatInt(time.Now().UnixNano(), 36)
+	path := "/storage/v1/object/" + a.privateBucket + "/" + name + "?v=" + cacheBust
+	res, err := a.supabaseDoWith(
+		a.readClient,
+		http.MethodGet,
+		path,
+		"",
+		nil,
+		map[string]string{"Cache-Control": "no-cache"},
+	)
+	if err != nil {
+		return nil, false, err
+	}
+	defer res.Body.Close()
+
+	if res.StatusCode == http.StatusNotFound ||
+		res.StatusCode == http.StatusBadRequest {
+		body, _ := io.ReadAll(io.LimitReader(res.Body, 4096))
+		text := strings.ToLower(string(body))
+		if res.StatusCode == http.StatusNotFound ||
+			strings.Contains(text, "not_found") ||
+			strings.Contains(text, "not found") ||
+			strings.Contains(text, "nosuchkey") {
+			return nil, false, nil
+		}
+		return nil, false, errors.New(strings.TrimSpace(string(body)))
+	}
+	if res.StatusCode < 200 || res.StatusCode >= 300 {
+		return nil, false, supabaseError(res)
+	}
+
+	data, err := io.ReadAll(io.LimitReader(res.Body, 64<<10))
+	if err != nil {
+		return nil, false, err
+	}
+	return data, true, nil
+}
+
+// writePrivateObject menyimpan berkas rahasia (hash sandi) ke bucket privat.
+func (a *API) writePrivateObject(name string, data []byte) error {
+	path := "/storage/v1/object/" + a.privateBucket + "/" + name
+	res, err := a.supabaseDo(
+		http.MethodPost,
+		path,
+		"application/json",
+		data,
+		map[string]string{"x-upsert": "true", "Cache-Control": "no-store"},
+	)
+	if err != nil {
+		return err
+	}
+	defer res.Body.Close()
+
+	if res.StatusCode < 200 || res.StatusCode >= 300 {
+		return supabaseError(res)
+	}
+	return nil
+}
+
+// loadPasswordHash mengembalikan hash tersimpan, atau string kosong bila
+// belum ada (berarti masih memakai ADMIN_PASSWORD dari .env).
+func (a *API) loadPasswordHash() (string, error) {
+	var data []byte
+	var found bool
+
+	if a.supabaseReady() {
+		remote, ok, err := a.readPrivateObject("admin.json")
+		if err != nil {
+			return "", err
+		}
+		data, found = remote, ok
+	} else {
+		local, err := os.ReadFile(a.credentialsPath())
+		if errors.Is(err, os.ErrNotExist) {
+			return "", nil
+		}
+		if err != nil {
+			return "", err
+		}
+		data, found = local, true
+	}
+
+	if !found {
+		return "", nil
+	}
+
+	data = bytes.TrimPrefix(data, []byte{0xEF, 0xBB, 0xBF}) // buang BOM bila ada
+	var credentials storedCredentials
+	if err := json.Unmarshal(data, &credentials); err != nil {
+		return "", errors.New("format kredensial tidak valid")
+	}
+	return strings.TrimSpace(credentials.PasswordHash), nil
+}
+
+func (a *API) checkPassword(password string) (bool, error) {
+	hash, err := a.loadPasswordHash()
+	if err != nil {
+		return false, err
+	}
+
+	if hash != "" {
+		return bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)) == nil, nil
+	}
+
+	return secureEqual(password, a.password), nil
+}
+
+func (a *API) writeLocalCredentials(data []byte) error {
+	path := a.credentialsPath()
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, data, 0o600)
+}
+
+// UpdatePassword mengganti sandi admin. Sandi lama tetap diminta meskipun
+// permintaan sudah membawa token login.
+func (a *API) UpdatePassword(r *web.Request) *web.Response {
+	if !a.authorized(r) {
+		return jsonError(http.StatusUnauthorized, "Sesi berakhir, silakan masuk lagi.")
+	}
+
+	var body struct {
+		CurrentPassword string `json:"currentPassword"`
+		NewPassword     string `json:"newPassword"`
+	}
+	if err := decodeJSON(r, &body); err != nil {
+		return jsonError(statusOf(err), err.Error())
+	}
+
+	if len(body.NewPassword) < 8 || len(body.NewPassword) > 72 {
+		return jsonError(http.StatusBadRequest, "Sandi baru harus 8–72 karakter.")
+	}
+
+	ok, err := a.checkPassword(body.CurrentPassword)
+	if err != nil {
+		return jsonError(http.StatusServiceUnavailable, "Tidak dapat memeriksa sandi saat ini. Coba lagi.")
+	}
+	if !ok {
+		return jsonError(http.StatusBadRequest, "Sandi saat ini salah.")
+	}
+
+	hash, err := bcrypt.GenerateFromPassword([]byte(body.NewPassword), bcrypt.DefaultCost)
+	if err != nil {
+		return jsonError(http.StatusInternalServerError, "Gagal membuat hash sandi.")
+	}
+
+	payload, err := json.Marshal(storedCredentials{
+		PasswordHash: string(hash),
+		UpdatedAt:    time.Now().UTC().Format(time.RFC3339),
+	})
+	if err != nil {
+		return jsonError(http.StatusInternalServerError, "Gagal menyiapkan kredensial.")
+	}
+
+	if a.supabaseReady() {
+		err = a.writePrivateObject("admin.json", payload)
+	} else {
+		err = a.writeLocalCredentials(payload)
+	}
+	if err != nil {
+		return jsonError(http.StatusBadGateway, "Gagal menyimpan sandi: "+err.Error())
+	}
+
+	return web.JSON(map[string]bool{"ok": true})
+}
+
 // Login exchanges the admin password for a short-lived bearer token.
 func (a *API) Login(r *web.Request) *web.Response {
 	var body struct {
@@ -110,7 +297,9 @@ func (a *API) Login(r *web.Request) *web.Response {
 		return jsonError(statusOf(err), err.Error())
 	}
 
-	if !secureEqual(body.Password, a.password) {
+	if ok, err := a.checkPassword(body.Password); err != nil {
+		return jsonError(http.StatusServiceUnavailable, "Tidak dapat memeriksa sandi. Coba lagi.")
+	} else if !ok {
 		return jsonError(http.StatusUnauthorized, "Password salah.")
 	}
 

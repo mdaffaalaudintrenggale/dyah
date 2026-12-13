@@ -25,7 +25,7 @@
     <link href="assets/velzon/css/custom.min.css" rel="stylesheet" type="text/css" />
 
     <!-- Penyesuaian panel admin -->
-    <link rel="stylesheet" href="assets/css/admin.css?v=10" />
+    <link rel="stylesheet" href="assets/css/admin.css?v=11" />
   </head>
 
   <body>
@@ -197,6 +197,11 @@
                 <li class="nav-item">
                   <a class="nav-link menu-link" href="#sec-footer">
                     <i class="ri-settings-3-line"></i> <span>Footer &amp; SEO</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-sandi">
+                    <i class="ri-lock-password-line"></i> <span>Keamanan</span>
                   </a>
                 </li>
               </ul>
@@ -947,6 +952,62 @@
                   </div>
                 </div>
               </section>
+
+              <!-- ================= KEAMANAN ================= -->
+              <section class="card section-card" id="sec-sandi">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Keamanan Akun</h4>
+                    <p class="text-muted mb-0 fs-13">Ganti sandi untuk masuk ke panel admin. Sandi disimpan sebagai hash, bukan teks biasa.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <form id="passwordForm" autocomplete="off">
+                    <div class="row g-3">
+                      <div class="col-lg-4">
+                        <label class="form-label" for="currentPassword">Sandi saat ini</label>
+                        <input
+                          type="password"
+                          class="form-control"
+                          id="currentPassword"
+                          autocomplete="current-password"
+                          required
+                        />
+                      </div>
+                      <div class="col-lg-4">
+                        <label class="form-label" for="newPassword">Sandi baru</label>
+                        <input
+                          type="password"
+                          class="form-control"
+                          id="newPassword"
+                          autocomplete="new-password"
+                          minlength="8"
+                          maxlength="72"
+                          required
+                        />
+                      </div>
+                      <div class="col-lg-4">
+                        <label class="form-label" for="confirmPassword">Ulangi sandi baru</label>
+                        <input
+                          type="password"
+                          class="form-control"
+                          id="confirmPassword"
+                          autocomplete="new-password"
+                          minlength="8"
+                          maxlength="72"
+                          required
+                        />
+                      </div>
+                      <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                        <button class="btn btn-success" type="submit" id="passwordBtn">
+                          <i class="ri-lock-password-line align-bottom me-1"></i> Simpan Sandi
+                        </button>
+                        <span class="text-muted fs-13">Minimal 8 karakter. Sandi baru langsung berlaku untuk login berikutnya.</span>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </section>
             </div>
           </div>
 
@@ -971,6 +1032,6 @@
     </div>
 
     <script src="assets/velzon/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/admin.js?v=10" defer></script>
+    <script src="assets/js/admin.js?v=11" defer></script>
   </body>
 </html>

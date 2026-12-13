@@ -37,12 +37,15 @@ Ikuti [`supabase/README.md`](supabase/README.md). Ringkasnya:
    SUPABASE_URL=https://<project-ref>.supabase.co
    SUPABASE_SERVICE_ROLE_KEY=sb_secret_...
    SUPABASE_BUCKET=site-media
+   SUPABASE_PRIVATE_BUCKET=site-private
    ```
 
 3. Restart server, buka admin, lalu klik **Simpan** sekali untuk menyalin
    konten lokal ke Supabase.
 
 Secret key hanya dibaca server dan **tidak boleh** dipasang di frontend.
+Sandi admin bisa diganti dari menu **Keamanan** di panel admin; hash bcrypt-nya
+disimpan di bucket privat `site-private`.
 
 ## Upload saat Simpan
 
@@ -76,6 +79,7 @@ storage/content.json.bak    salinan revisi sebelumnya
 | Metode | Alamat         | Keterangan                             |
 | ------ | -------------- | -------------------------------------- |
 | POST   | `/api/login`   | Tukar password menjadi token bearer    |
+| PUT    | `/api/password`| Ganti sandi admin (butuh token)        |
 | GET    | `/api/content` | Ambil seluruh konten situs             |
 | PUT    | `/api/content` | Simpan konten (butuh token)            |
 | POST   | `/api/upload`  | Unggah foto/PDF base64 (butuh token)   |

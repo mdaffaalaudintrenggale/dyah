@@ -10,6 +10,11 @@
   const loginBtn = document.getElementById('loginBtn');
   const loginError = document.getElementById('loginError');
   const passwordInput = document.getElementById('password');
+  const passwordForm = document.getElementById('passwordForm');
+  const currentPasswordInput = document.getElementById('currentPassword');
+  const newPasswordInput = document.getElementById('newPassword');
+  const confirmPasswordInput = document.getElementById('confirmPassword');
+  const passwordBtn = document.getElementById('passwordBtn');
   const saveBtn = document.getElementById('saveBtn');
   const logoutBtn = document.getElementById('logoutBtn');
   const toastEl = document.getElementById('toast');
@@ -790,6 +795,43 @@
   });
 
   saveBtn.addEventListener('click', save);
+
+  if (passwordForm) {
+    passwordForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const current = currentPasswordInput ? currentPasswordInput.value : '';
+      const next = newPasswordInput ? newPasswordInput.value : '';
+      const confirm = confirmPasswordInput ? confirmPasswordInput.value : '';
+
+      if (next.length < 8) {
+        toast('Sandi baru minimal 8 karakter.', true);
+        return;
+      }
+      if (next !== confirm) {
+        toast('Ulangi sandi baru dengan benar.', true);
+        return;
+      }
+
+      passwordBtn.disabled = true;
+      try {
+        await api('api/password', {
+          method: 'PUT',
+          body: JSON.stringify({ currentPassword: current, newPassword: next }),
+        });
+        toast('Sandi berhasil diubah.');
+        passwordForm.reset();
+      } catch (err) {
+        toast(err.message, true);
+        if (err.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          showLogin();
+        }
+      } finally {
+        passwordBtn.disabled = false;
+      }
+    });
+  }
 
   [navbarColorInput, navbarTransparencyInput, navbarBlurInput].forEach(function (input) {
     if (input) input.addEventListener('input', updateNavbarPreview);

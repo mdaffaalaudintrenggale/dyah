@@ -13,6 +13,7 @@ func API(route *routing.Router, cfg *config.Config) {
 	api := portfolio.NewAPI(cfg)
 
 	route.Post("/login", api.Login)
+	route.Put("/password", api.UpdatePassword)
 	route.Get("/content", api.GetContent)
 	route.Put("/content", api.PutContent)
 	route.Post("/upload", api.Upload)

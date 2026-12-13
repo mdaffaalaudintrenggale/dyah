@@ -6,6 +6,7 @@
 # Data runtime
 storage/content.json.bak
 storage/content.json.tmp
+storage/admin.json
 storage/framework/
 storage/*.log
 public/assets/img/uploads/*

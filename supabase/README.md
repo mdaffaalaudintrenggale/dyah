@@ -8,6 +8,16 @@ Supabase dipakai untuk dua hal:
 2. **Bucket `site-media`** — menyimpan foto dan berkas PDF yang diunggah dari
    panel admin. Bucket bersifat publik untuk dibaca; penulisan hanya lewat
    server.
+3. **Bucket `site-private`** — menyimpan hash sandi admin (`admin.json`).
+   Bucket privat: tidak bisa dibaca publik, hanya server dengan service role.
+
+## Sandi admin
+
+- Saat pertama kali dipakai, login memakai `ADMIN_PASSWORD` dari `.env`.
+- Setelah sandi diubah dari menu **Keamanan** di panel admin, hash bcrypt
+  disimpan di `site-private/admin.json` dan nilai `.env` tidak lagi dipakai.
+- Untuk kembali ke sandi dari `.env`, hapus objek `admin.json` di bucket
+  `site-private`.
 
 ## Setup sekali saja
 
@@ -21,6 +31,7 @@ Supabase dipakai untuk dua hal:
    SUPABASE_URL=https://<project-ref>.supabase.co
    SUPABASE_SERVICE_ROLE_KEY=sb_secret_...
    SUPABASE_BUCKET=site-media
+   SUPABASE_PRIVATE_BUCKET=site-private
    ```
 
 4. Jalankan ulang server (`mulai.bat` atau `go run . serve`).
@@ -58,4 +69,7 @@ site-media/
 └── uploads/
     ├── foto-hero-xxxx.jpg
     └── sertifikat-xxxx.pdf
+
+site-private/
+└── admin.json      (hash bcrypt sandi admin — tidak publik)
 ```
