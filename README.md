@@ -58,6 +58,32 @@ Panel admin juga punya bagian **Dokumen** untuk mengunggah PDF/gambar. Dokumen
 akan tampil di bagian “Berkas” pada website dan hanya muncul di navbar bila
 ada berkas yang diunggah.
 
+## Deploy ke Vercel
+
+File [`vercel.json`](vercel.json) memakai preset Go (framework `go`), jadi Vercel
+build `main.go` dan menjalankannya sebagai server Go. Saat build di Vercel,
+variabel `PORT` dipakai sebagai port listen; `bootstrap/app.go` menerima
+`PORT` bila ada.
+
+Set env berikut di Vercel:
+
+```env
+SUPABASE_URL=...
+SUPABASE_SERVICE_ROLE_KEY=...
+SUPABASE_BUCKET=site-media
+SUPABASE_PRIVATE_BUCKET=site-private
+ADMIN_PASSWORD=admin123
+APP_URL=https://<project>.vercel.app
+```
+
+Batas Vercel yang perlu diketahui:
+
+- Fungsi server membatasi body request sekitar **4,5 MB**, jadi upload foto/PDF
+  yang lebih besar kemungkinan besar gagal pada Vercel.
+- Token admin disimpan di memori proses. Jika Vercel memakai beberapa instance
+  serverless, ulangi login di beberapa instance. Untuk production yang stabil,
+  gunakan platform server tunggal atau implementasikan token stateless.
+
 ## Struktur
 
 ```
@@ -70,6 +96,7 @@ public/                     index.html, admin.html, assets/
 public/assets/js/           parallax, konten, admin, ambient
 supabase/schema.sql         skema tabel + bucket Supabase
 supabase/README.md          panduan setup Supabase
+vercel.json                 konfigurasi deploy ke Vercel
 storage/content.json        cadangan konten lokal / fallback
 storage/content.json.bak    salinan revisi sebelumnya
 ```
