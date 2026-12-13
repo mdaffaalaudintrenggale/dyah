@@ -56,6 +56,7 @@ type API struct {
 	supabaseKey string
 	bucket      string
 	httpClient  *http.Client
+	readClient  *http.Client
 
 	mu     sync.Mutex
 	tokens map[string]time.Time
@@ -87,6 +88,7 @@ func NewAPI(cfg *config.Config) *API {
 		supabaseKey: strings.TrimSpace(secret),
 		bucket:      bucket,
 		httpClient:  &http.Client{Timeout: 45 * time.Second},
+		readClient:  &http.Client{Timeout: 6 * time.Second},
 		tokens:      make(map[string]time.Time),
 	}
 }
@@ -257,6 +259,10 @@ func (a *API) writeContent(content map[string]any) error {
 }
 
 func (a *API) supabaseDo(method, path, contentType string, body []byte, extra map[string]string) (*http.Response, error) {
+	return a.supabaseDoWith(a.httpClient, method, path, contentType, body, extra)
+}
+
+func (a *API) supabaseDoWith(client *http.Client, method, path, contentType string, body []byte, extra map[string]string) (*http.Response, error) {
 	var reader io.Reader
 	if body != nil {
 		reader = bytes.NewReader(body)
@@ -276,7 +282,7 @@ func (a *API) supabaseDo(method, path, contentType string, body []byte, extra ma
 		req.Header.Set(key, value)
 	}
 
-	return a.httpClient.Do(req)
+	return client.Do(req)
 }
 
 func supabaseError(res *http.Response) error {
@@ -295,7 +301,7 @@ func (a *API) readSupabaseContent() (json.RawMessage, bool) {
 	}
 
 	path := "/rest/v1/site_content?id=eq." + strconv.Itoa(contentRowID) + "&select=data"
-	res, err := a.supabaseDo(http.MethodGet, path, "", nil, nil)
+	res, err := a.supabaseDoWith(a.readClient, http.MethodGet, path, "", nil, nil)
 	if err != nil {
 		return nil, false
 	}
