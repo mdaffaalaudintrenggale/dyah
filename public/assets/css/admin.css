@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Panel admin portfolio — penyesuaian di atas tema Velzon (Material)
+   ========================================================================== */
+
+:root {
+  --admin-primary: #405189;
+  --admin-accent: #0ab39c;
+  --admin-danger: #f06548;
+  --admin-muted: #878a99;
+  --admin-line: #e9ebec;
+  --admin-soft: #f3f6f9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f3f3f9;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Login ---------- */
+
+.login {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(10, 179, 156, 0.45), transparent 42%),
+    radial-gradient(circle at 85% 85%, rgba(64, 81, 137, 0.6), transparent 45%),
+    linear-gradient(135deg, #1c2743 0%, #405189 55%, #0ab39c 130%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 16px;
+}
+
+.login-card .avatar-md {
+  width: 60px;
+  height: 60px;
+}
+
+.login-error {
+  min-height: 20px;
+}
+
+/* ---------- Brand ---------- */
+
+.admin-brand {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #fff;
+}
+
+.admin-brand-sm {
+  font-size: 17px;
+}
+
+.brand-dot {
+  color: var(--admin-accent);
+}
+
+.admin-topbar-brand {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #495057;
+}
+
+.navbar-brand-box .logo-lg {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Konten ---------- */
+
+.section-card {
+  scroll-margin-top: 88px;
+  border: 0;
+  box-shadow: 0 1px 2px rgba(56, 65, 74, 0.14);
+}
+
+.section-card > .card-header {
+  padding: 18px 22px;
+  background-color: transparent;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.section-card > .card-body {
+  padding: 22px;
+}
+
+.subhead {
+  margin: 28px 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--admin-muted);
+}
+
+.form-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.form-text {
+  font-size: 12px;
+  color: var(--admin-muted);
+}
+
+.admin-color {
+  width: 64px;
+  height: 42px;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+/* ---------- Pratinjau foto ---------- */
+
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.photo-preview {
+  width: 92px;
+  height: 92px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+  background-color: var(--admin-soft);
+}
+
+.photo-preview-hero {
+  width: 100px;
+  height: 132px;
+  object-fit: contain;
+  background-image:
+    linear-gradient(45deg, #e7ebf0 25%, transparent 25%),
+    linear-gradient(-45deg, #e7ebf0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7ebf0 75%),
+    linear-gradient(-45deg, transparent 75%, #e7ebf0 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+.photo-preview-wide {
+  width: 148px;
+  height: 104px;
+}
+
+.favicon-preview {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  padding: 6px;
+}
+
+/* ---------- Pratinjau nama & warna ---------- */
+
+.theme-preview {
+  --preview-text: #0b1026;
+  --preview-accent: #0a7a8c;
+  --preview-bg: #eef3f4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  color: var(--preview-text);
+  background-color: var(--preview-bg);
+  border: 1px solid rgba(11, 16, 38, 0.08);
+  border-radius: 14px;
+}
+
+.theme-preview-brand {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.theme-preview-brand span {
+  color: var(--preview-accent);
+}
+
+.theme-preview-hero {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.theme-preview p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.72;
+}
+
+.theme-preview-btn {
+  align-self: flex-start;
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--preview-accent);
+  border-radius: 8px;
+}
+
+/* ---------- Pratinjau navbar ---------- */
+
+.nav-preview {
+  --preview-bg: rgba(255, 255, 255, 1);
+  --preview-blur: 28px;
+  padding: 20px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(10, 122, 140, 0.22), transparent 55%),
+    linear-gradient(135deg, #d9e6e9, #eef3f4);
+}
+
+.nav-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #0b1026;
+  background-color: var(--preview-bg);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(var(--preview-blur));
+  backdrop-filter: blur(var(--preview-blur));
+}
+
+.nav-preview-brand {
+  font-weight: 700;
+}
+
+.nav-preview-links {
+  opacity: 0.7;
+}
+
+/* ---------- Editor daftar ---------- */
+
+.list-item {
+  padding: 16px;
+  margin-bottom: 14px;
+  background-color: #fff;
+  border: 1px solid var(--admin-line);
+  border-radius: 12px;
+}
+
+.list-item.is-compact {
+  background-color: #fbfbfd;
+}
+
+.list-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.list-item-head strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #343a40;
+}
+
+.admin-thumb {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--admin-line);
+  border-radius: 8px;
+  background-color: var(--admin-soft);
+}
+
+.admin-file-badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  padding: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--admin-accent);
+  border: 1px solid var(--admin-line);
+  border-radius: 8px;
+  background-color: var(--admin-soft);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Toast ---------- */
+
+.toast#toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1090;
+  display: block;
+  width: auto;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background-color: var(--admin-accent);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(56, 65, 74, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast#toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast#toast.is-error {
+  background-color: var(--admin-danger);
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 575.98px) {
+  .section-card > .card-body {
+    padding: 18px;
+  }
+
+  .admin-topbar-brand {
+    font-size: 14px;
+  }
+
+  .admin-topbar-brand .badge {
+    display: none !important;
+  }
+
+  .toast#toast {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

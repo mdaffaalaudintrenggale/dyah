@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nama Kamu — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio pribadi: tentang, organisasi, skill, sertifikat, dan karya. Ganti nama serta foto sesuai kebutuhanmu."
+    />
+    <meta name="theme-color" content="#eef3f4" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Onest:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css?v=10" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+
+  <body data-nav-fixed="true" data-nav-idle="off">
+    <a class="skip-link" href="#tentang">Lewati ke konten</a>
+
+    <!-- Latar animasi seluruh halaman (kecuali beranda/hero) -->
+    <div class="site-bg" aria-hidden="true">
+      <span class="aurora aurora-1"></span>
+      <span class="aurora aurora-2"></span>
+      <span class="aurora aurora-3"></span>
+    </div>
+    <canvas class="site-ambient" aria-hidden="true"></canvas>
+
+    <!-- ============ ICON SPRITE ============ -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v15M6 13l6 6 6-6" />
+      </symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24">
+        <path d="M15 18l-6-6 6-6" />
+      </symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24">
+        <path d="M9 18l6-6-6-6" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-10 6L2 7" />
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.2A6 6 0 0 1 16 8Z" />
+        <rect x="2" y="9" width="4" height="12" />
+        <circle cx="4" cy="4" r="2" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-award" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="6" />
+        <path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 11h18" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 12 9 5 9-5M3 17l9 5 9-5" />
+      </symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="12" rx="3" />
+        <path d="M5 10a7 7 0 0 0 14 0M12 19v3" />
+      </symbol>
+    </svg>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="nav" id="nav">
+      <a class="nav-brand" href="#beranda" aria-label="Kembali ke atas"><span data-brand>Dyah</span><span class="brand-dot">.</span></a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#organisasi">Organisasi</a></li>
+          <li><a href="#skill">Skill</a></li>
+          <li><a href="#sertifikat">Sertifikat</a></li>
+          <li><a href="#karya">Karya</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-end">
+        <a class="nav-cta" href="#kontak" data-nav-cta>
+          <span data-nav-cta-label>Kontak</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </a>
+        <button
+          class="nav-menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <svg class="icon" aria-hidden="true"><use id="menuIcon" href="#i-menu" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ MOBILE MENU ============ -->
+    <div class="nav-menu" id="mobileMenu">
+      <nav aria-label="Navigasi seluler" data-nav-mobile-links>
+        <a href="#tentang">Tentang</a>
+        <a href="#organisasi">Organisasi</a>
+        <a href="#skill">Skill</a>
+        <a href="#sertifikat">Sertifikat</a>
+        <a href="#karya">Karya</a>
+      </nav>
+      <a class="nav-menu-cta" href="#kontak" data-nav-menu-cta>
+        <span data-nav-menu-cta-label>Kontak</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+      </a>
+    </div>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="beranda">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="aurora aurora-1"></span>
+          <span class="aurora aurora-2"></span>
+          <span class="aurora aurora-3"></span>
+        </div>
+        <div class="hero-contours" aria-hidden="true"></div>
+        <canvas class="hero-particles" aria-hidden="true"></canvas>
+
+        <div class="hero-inner">
+          <div class="hero-intro" data-reveal>
+            <p class="eyebrow"><span class="dot"></span> <span data-edit="site.eyebrow">Portfolio — 2026</span></p>
+            <h1 class="hero-name cond">
+              <span data-edit="hero.firstName">Nama</span>
+              <span data-edit="hero.lastName">Kamu</span>
+            </h1>
+            <ul class="hero-meta">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span data-edit="hero.location">Indonesia</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-award" /></svg>
+                <span data-edit="hero.role">Mahasiswa · Organisasi</span>
+              </li>
+            </ul>
+            <p class="hero-lede" data-edit="hero.lede">
+              Membangun karya yang rapi, hangat, dan berguna — dari riset,
+              desain, sampai tampilan akhirnya.
+            </p>
+            <a class="cut-btn" href="#tentang">
+              Kenali saya
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </a>
+          </div>
+
+          <figure class="hero-portrait is-static" data-layer="photo" data-reveal style="--i: 1">
+            <!-- Dua lapisan foto transparan untuk efek switch: foto utama + foto kedua -->
+            <img
+              class="layer-alt"
+              src="assets/img/hero-2-cutout.webp?v=9"
+              data-edit-img="hero.photoAlt"
+              alt=""
+              width="1100"
+              height="1250"
+              aria-hidden="true"
+              decoding="async"
+            />
+            <img
+              class="layer-photo"
+              src="assets/img/hero-cutout.webp?v=9"
+              data-edit-img="hero.photo"
+              alt="Foto profil Nama Kamu"
+              width="1100"
+              height="1250"
+              fetchpriority="high"
+            />
+            <canvas class="portrait-canvas" aria-hidden="true"></canvas>
+          </figure>
+
+          <div class="hero-panels">
+            <article class="hud" data-reveal style="--i: 2">
+              <p class="hud-label" data-edit="heroPanels.statusLabel">Saat ini</p>
+              <p class="hud-title" data-edit="heroPanels.statusTitle">Mahasiswa aktif</p>
+              <p class="hud-sub" data-edit="heroPanels.statusSub">Semester 5 · Universitas</p>
+              <svg class="hud-spark" viewBox="0 0 120 30" aria-hidden="true">
+                <polyline points="0,24 14,20 28,23 42,15 56,18 70,10 84,13 98,6 120,9" />
+              </svg>
+            </article>
+
+            <article class="hud" data-reveal style="--i: 3">
+              <p class="hud-label" data-edit="heroPanels.focusLabel">Fokus</p>
+              <p class="hud-title" data-edit="heroPanels.focusTitle">Riset · Desain · Komunitas</p>
+              <p class="hud-sub" data-edit="heroPanels.focusSub">Belajar sambil berkarya</p>
+            </article>
+
+            <article class="hud" data-reveal style="--i: 4">
+              <p class="hud-label" data-edit="heroPanels.statsLabel">Rekap</p>
+              <dl class="hud-stats" data-list="heroStats">
+                <div><dt>Organisasi</dt><dd>3</dd></div>
+                <div><dt>Karya</dt><dd>6</dd></div>
+                <div><dt>Sertifikat</dt><dd>12</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-bar">
+          <button class="hero-switch" type="button" aria-pressed="false" aria-label="Ganti potret">
+            <span class="switch-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M4 8h13m0 0-3.5-3.5M17 8l-3.5 3.5M20 16H7m0 0 3.5-3.5M7 16l3.5 3.5" />
+              </svg>
+            </span>
+            <span>
+              <span class="hero-switch-title">Tampilkan foto 2</span>
+              <span class="hero-switch-sub">Ganti potret</span>
+            </span>
+          </button>
+
+          <a class="hero-cta" href="#karya">
+            Lihat karya
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+
+          <div class="hero-social">
+            <a href="https://instagram.com/" data-edit-href="contact.instagram" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://linkedin.com/" data-edit-href="contact.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:halo@namakamu.id" data-edit-href="contact.email">Email</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Organisasi <i>✦</i> Komunitas <i>✦</i> Kreatif <i>✦</i> Kolaborasi <i>✦</i> Riset <i>✦</i> Desain <i>✦</i></span>
+          <span>Organisasi <i>✦</i> Komunitas <i>✦</i> Kreatif <i>✦</i> Kolaborasi <i>✦</i> Riset <i>✦</i> Desain <i>✦</i></span>
+        </div>
+      </div>
+
+      <!-- ============ TENTANG ============ -->
+      <section class="section tone" id="tentang">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> <span data-edit="sections.about.eyebrow">01 — Profil</span></p>
+            <h2 class="sec-title cond" data-edit="sections.about.title">Tentang</h2>
+          </div>
+          <p class="sec-sub sec-meta" data-edit="sections.about.sub">Kenalan dulu, biar nyambung.</p>
+        </div>
+
+        <div class="about">
+          <div class="about-text" data-reveal>
+            <p class="lead" data-edit="about.lead">
+              Halo! Saya Nama Kamu, seorang mahasiswa yang percaya bahwa
+              hal-hal baik tumbuh dari rasa ingin tahu dan kebiasaan kecil yang
+              konsisten.
+            </p>
+            <p data-edit="about.body">
+              Di kampus, saya aktif di organisasi dan komunitas — tempat saya
+              belajar mengelola tim, menyusun program, dan berkomunikasi dengan
+              banyak orang. Di luar itu, saya suka merapikan ide menjadi karya:
+              poster, dashboard, tulisan, atau website sederhana.
+            </p>
+            <p data-edit="about.closing">
+              Saya sedang mencari kesempatan untuk belajar lebih banyak lewat
+              magang, proyek kolaboratif, dan kegiatan yang berdampak langsung
+              ke masyarakat.
+            </p>
+            <p class="about-sign" data-edit="about.sign">— Nama Kamu</p>
+          </div>
+
+          <div class="about-side" data-reveal style="--i: 2">
+            <dl class="facts" data-list="aboutFacts">
+              <div><dt>Domisili</dt><dd>Indonesia</dd></div>
+              <div><dt>Status</dt><dd>Mahasiswa aktif</dd></div>
+              <div><dt>Fokus</dt><dd>Riset &amp; desain</dd></div>
+              <div><dt>Bahasa</dt><dd>Indonesia, Inggris</dd></div>
+            </dl>
+
+            <figure class="about-photo">
+              <!-- GANTI FOTO: assets/img/about.jpg -->
+              <img
+                src="assets/img/about.jpg"
+                data-edit-img="about.photo"
+                alt="Foto kegiatan atau suasana kerja"
+                width="900"
+                height="680"
+                loading="lazy"
+              />
+              <figcaption data-edit="about.photoCaption">Momen kecil yang bikin belajar terasa hidup.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ORGANISASI ============ -->
+      <section class="section tone tone-ink" id="organisasi">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> <span data-edit="sections.organizations.eyebrow">02 — Pengalaman</span></p>
+            <h2 class="sec-title cond" data-edit="sections.organizations.title">Organisasi</h2>
+          </div>
+          <p class="sec-sub sec-meta" data-edit="sections.organizations.sub">Peran, tim, dan pelajarannya.</p>
+        </div>
+
+        <div class="org-grid" data-list="organizations">
+          <article class="org-card" data-reveal style="--i: 1">
+            <div class="org-media">
+              <!-- GANTI FOTO: assets/img/org-1.jpg -->
+              <img src="assets/img/org-1.jpg" alt="Foto kegiatan organisasi" loading="lazy" />
+              <span class="org-year">2024</span>
+            </div>
+            <div class="org-body">
+              <p class="org-role">Ketua Divisi Media</p>
+              <h3 class="org-name">Himpunan Mahasiswa</h3>
+              <p class="org-desc">
+                Memimpin tim kecil untuk produksi konten, dokumentasi acara, dan
+                pengelolaan media sosial organisasi.
+              </p>
+              <ul class="tags">
+                <li>Kepemimpinan</li>
+                <li>Konten</li>
+                <li>Tim</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="org-card" data-reveal style="--i: 2">
+            <div class="org-media">
+              <!-- GANTI FOTO: assets/img/org-2.jpg -->
+              <img src="assets/img/org-2.jpg" alt="Foto rapat organisasi" loading="lazy" />
+              <span class="org-year">2023</span>
+            </div>
+            <div class="org-body">
+              <p class="org-role">Koordinator Acara</p>
+              <h3 class="org-name">BEM Fakultas</h3>
+              <p class="org-desc">
+                Menyusun rundown, mengatur kebutuhan logistik, dan menjaga
+                komunikasi antar divisi selama rangkaian acara.
+              </p>
+              <ul class="tags">
+                <li>Manajemen</li>
+                <li>Koordinasi</li>
+                <li>Acara</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="org-card" data-reveal style="--i: 3">
+            <div class="org-media">
+              <!-- GANTI FOTO: assets/img/org-3.jpg -->
+              <img src="assets/img/org-3.jpg" alt="Foto kegiatan relawan" loading="lazy" />
+              <span class="org-year">2023</span>
+            </div>
+            <div class="org-body">
+              <p class="org-role">Relawan Pengajar</p>
+              <h3 class="org-name">Komunitas Belajar</h3>
+              <p class="org-desc">
+                Mendampingi anak-anak belajar membaca dan berhitung, sambil
+                menyiapkan materi yang sederhana dan menyenangkan.
+              </p>
+              <ul class="tags">
+                <li>Edukasi</li>
+                <li>Relawan</li>
+                <li>Komunitas</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-head" data-reveal>
+          <p class="eyebrow" data-edit="sections.gallery.eyebrow">Galeri kegiatan</p>
+          <p class="gallery-note" data-edit="sections.gallery.note">Geser untuk melihat momen lainnya.</p>
+        </div>
+
+        <div class="gallery" role="list" data-list="gallery">
+          <div class="gallery-item" role="listitem">
+            <img src="assets/img/gallery-1.jpg" alt="Dokumentasi kegiatan 1" loading="lazy" />
+          </div>
+          <div class="gallery-item" role="listitem">
+            <img src="assets/img/gallery-2.jpg" alt="Dokumentasi kegiatan 2" loading="lazy" />
+          </div>
+          <div class="gallery-item" role="listitem">
+            <img src="assets/img/gallery-3.jpg" alt="Dokumentasi kegiatan 3" loading="lazy" />
+          </div>
+          <div class="gallery-item" role="listitem">
+            <img src="assets/img/gallery-4.jpg" alt="Dokumentasi kegiatan 4" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILL ============ -->
+      <section class="section tone" id="skill">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> <span data-edit="sections.skills.eyebrow">03 — Kemampuan</span></p>
+            <h2 class="sec-title cond" data-edit="sections.skills.title">Skill</h2>
+          </div>
+          <p class="sec-sub sec-meta" data-edit="sections.skills.sub">Yang saya pakai untuk bikin karya.</p>
+        </div>
+
+        <div class="skills-grid" data-list="skills">
+          <article class="skill-card" data-reveal style="--i: 1">
+            <div class="skill-top">
+              <span class="skill-num">01</span>
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-layers" /></svg>
+            </div>
+            <h3>Riset &amp; Analisis</h3>
+            <p class="skill-desc">
+              Mengubah data dan temuan lapangan menjadi insight yang mudah
+              dipahami dan bisa dipakai untuk mengambil keputusan.
+            </p>
+            <ul class="logos">
+              <li>Excel</li>
+              <li>SPSS</li>
+              <li>Looker Studio</li>
+              <li>Notion</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal style="--i: 2">
+            <div class="skill-top">
+              <span class="skill-num">02</span>
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-pen" /></svg>
+            </div>
+            <h3>Desain &amp; Konten</h3>
+            <p class="skill-desc">
+              Merancang visual yang bersih dan komunikatif — dari poster,
+              feed media sosial, sampai prototipe antarmuka.
+            </p>
+            <ul class="logos">
+              <li>Figma</li>
+              <li>Canva</li>
+              <li>Illustrator</li>
+              <li>CapCut</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal style="--i: 3">
+            <div class="skill-top">
+              <span class="skill-num">03</span>
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-mic" /></svg>
+            </div>
+            <h3>Komunikasi &amp; Kolaborasi</h3>
+            <p class="skill-desc">
+              Menjaga tim tetap satu arah: presentasi, koordinasi lintas divisi,
+              dan dokumentasi yang rapi.
+            </p>
+            <ul class="logos">
+              <li>Public Speaking</li>
+              <li>Manajemen Proyek</li>
+              <li>Leadership</li>
+              <li>Dokumentasi</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ SERTIFIKAT ============ -->
+      <section class="section tone tone-yellow" id="sertifikat">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> <span data-edit="sections.certificates.eyebrow">04 — Pencapaian</span></p>
+            <h2 class="sec-title cond" data-edit="sections.certificates.title">Sertifikat</h2>
+          </div>
+          <p class="sec-sub sec-meta" data-edit="sections.certificates.sub">Bukti belajar, bukan sekadar hiasan.</p>
+        </div>
+
+        <div class="achievement">
+          <div class="achievement-media" data-reveal>
+            <div
+              class="carousel"
+              id="certCarousel"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Galeri sertifikat"
+              tabindex="0"
+            >
+              <!-- GANTI FOTO: assets/img/cert-1.jpg dst -->
+              <img class="is-current" src="assets/img/cert-1.jpg" alt="Sertifikat 1" />
+              <img src="assets/img/cert-2.jpg" alt="Sertifikat 2" loading="lazy" />
+              <img src="assets/img/cert-3.jpg" alt="Sertifikat 3" loading="lazy" />
+
+              <div class="carousel-ui">
+                <button class="carousel-btn" type="button" data-prev aria-label="Sertifikat sebelumnya">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chev-left" /></svg>
+                </button>
+                <div class="carousel-dots" role="tablist" aria-label="Pilih sertifikat">
+                  <button class="is-current" type="button" aria-label="Sertifikat 1" aria-selected="true"></button>
+                  <button type="button" aria-label="Sertifikat 2" aria-selected="false"></button>
+                  <button type="button" aria-label="Sertifikat 3" aria-selected="false"></button>
+                </div>
+                <button class="carousel-btn" type="button" data-next aria-label="Sertifikat berikutnya">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chev-right" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <span class="achievement-badge">
+              <svg class="icon" aria-hidden="true"><use href="#i-award" /></svg>
+              Terverifikasi
+            </span>
+          </div>
+
+          <div class="achievement-body" data-reveal style="--i: 2">
+            <p class="eyebrow" data-edit="certificateInfo.eyebrow">Sertifikat &amp; pelatihan</p>
+            <h3 class="cond"><span data-edit="certificateInfo.titleTop">Terus belajar,</span><br /><span data-edit="certificateInfo.titleBottom">terus bertumbuh.</span></h3>
+            <p class="achievement-desc" data-edit="certificateInfo.desc">
+              Kumpulan sertifikat dari pelatihan, kompetisi, dan program
+              kemahasiswaan yang membentuk cara saya bekerja hari ini.
+            </p>
+            <dl class="achievement-facts" data-list="certificateFacts">
+              <div><dt>Total</dt><dd>12+</dd></div>
+              <div><dt>Periode</dt><dd>2023–2026</dd></div>
+              <div><dt>Penerbit</dt><dd>6 institusi</dd></div>
+            </dl>
+            <div class="achievement-actions">
+              <a class="cut-btn is-solid" href="#kontak">
+                Minta daftar lengkap
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="detail-link" href="#karya">
+                Lihat karya
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ KARYA ============ -->
+      <section class="section tone" id="karya">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> <span data-edit="sections.projects.eyebrow">05 — Portofolio</span></p>
+            <h2 class="sec-title cond" data-edit="sections.projects.title">Karya</h2>
+          </div>
+          <p class="sec-sub sec-meta" data-edit="sections.projects.sub">Proyek pilihan, dari ide ke hasil.</p>
+        </div>
+
+        <div class="projects-grid" data-list="projects">
+          <article class="project" data-reveal>
+            <a class="project-media burn" href="#kontak" aria-label="Lihat Dashboard Kegiatan Organisasi">
+              <!-- GANTI FOTO: assets/img/project-1.jpg -->
+              <img src="assets/img/project-1.jpg" alt="Tampilan Dashboard Kegiatan Organisasi" loading="lazy" />
+              <span class="project-cat">Data</span>
+            </a>
+            <div class="project-row">
+              <span class="project-meta">Data · 2025</span>
+            </div>
+            <h3>Dashboard Kegiatan Organisasi</h3>
+            <p class="project-desc">
+              Dasbor sederhana untuk memantau program kerja, partisipasi anggota,
+              dan realisasi anggaran dalam satu halaman.
+            </p>
+            <ul class="tags"><li>Spreadsheet</li><li>Looker Studio</li></ul>
+            <div class="project-actions">
+              <a class="cut-btn" href="#kontak">
+                Studi kasus
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--i: 1">
+            <a class="project-media burn" href="#kontak" aria-label="Lihat Kampanye Kesehatan Mental">
+              <img src="assets/img/project-2.jpg" alt="Desain kampanye kesehatan mental" loading="lazy" />
+              <span class="project-cat">Desain</span>
+            </a>
+            <div class="project-row">
+              <span class="project-meta">Desain · 2025</span>
+            </div>
+            <h3>Kampanye Kesehatan Mental</h3>
+            <p class="project-desc">
+              Rangkaian poster dan konten media sosial untuk membuka percakapan
+              tentang kesehatan mental di lingkungan kampus.
+            </p>
+            <ul class="tags"><li>Canva</li><li>Copywriting</li></ul>
+            <div class="project-actions">
+              <a class="cut-btn" href="#kontak">
+                Studi kasus
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project" data-reveal>
+            <a class="project-media burn" href="#kontak" aria-label="Lihat Website Profil Komunitas">
+              <img src="assets/img/project-3.jpg" alt="Tampilan Website Profil Komunitas" loading="lazy" />
+              <span class="project-cat">Web</span>
+            </a>
+            <div class="project-row">
+              <span class="project-meta">Web · 2024</span>
+            </div>
+            <h3>Website Profil Komunitas</h3>
+            <p class="project-desc">
+              Situs satu halaman untuk memperkenalkan komunitas, kegiatan, dan
+              cara bergabung — dibuat ringan dan mudah dirawat.
+            </p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="project-actions">
+              <a class="cut-btn" href="#kontak">
+                Studi kasus
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--i: 1">
+            <a class="project-media burn" href="#kontak" aria-label="Lihat Modul Edukasi Digital">
+              <img src="assets/img/project-4.jpg" alt="Modul edukasi digital" loading="lazy" />
+              <span class="project-cat">Edukasi</span>
+            </a>
+            <div class="project-row">
+              <span class="project-meta">Edukasi · 2024</span>
+            </div>
+            <h3>Modul Edukasi Digital</h3>
+            <p class="project-desc">
+              Materi belajar ringkas berbentuk PDF interaktif untuk kegiatan
+              relawan, dilengkapi latihan dan lembar refleksi.
+            </p>
+            <ul class="tags"><li>Desain Materi</li><li>Fasilitasi</li></ul>
+            <div class="project-actions">
+              <a class="cut-btn" href="#kontak">
+                Studi kasus
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project" data-reveal>
+            <a class="project-media burn" href="#kontak" aria-label="Lihat Video Dokumentasi Acara">
+              <img src="assets/img/project-5.jpg" alt="Video dokumentasi acara" loading="lazy" />
+              <span class="project-cat">Media</span>
+            </a>
+            <div class="project-row">
+              <span class="project-meta">Media · 2024</span>
+            </div>
+            <h3>Video Dokumentasi Acara</h3>
+            <p class="project-desc">
+              Aftermovie singkat dari rangkaian acara kampus: pengambilan gambar,
+              penyuntingan, dan penataan musik.
+            </p>
+            <ul class="tags"><li>Videografi</li><li>Editing</li></ul>
+            <div class="project-actions">
+              <a class="cut-btn" href="#kontak">
+                Studi kasus
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project" data-reveal style="--i: 1">
+            <a class="project-media burn" href="#kontak" aria-label="Lihat Sistem Absensi Sederhana">
+              <img src="assets/img/project-6.jpg" alt="Sistem absensi sederhana" loading="lazy" />
+              <span class="project-cat">Web</span>
+            </a>
+            <div class="project-row">
+              <span class="project-meta">Web · 2023</span>
+            </div>
+            <h3>Sistem Absensi Sederhana</h3>
+            <p class="project-desc">
+              Aplikasi absensi berbasis spreadsheet dan formulir online untuk
+              kegiatan organisasi dengan rekap otomatis.
+            </p>
+            <ul class="tags"><li>Google Forms</li><li>Apps Script</li></ul>
+            <div class="project-actions">
+              <a class="cut-btn" href="#kontak">
+                Studi kasus
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ DOKUMEN ============ -->
+      <section class="section tone tone-ink" id="dokumen" hidden>
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> <span data-edit="sections.documents.eyebrow">06 — Dokumen</span></p>
+            <h2 class="sec-title cond" data-edit="sections.documents.title">Berkas</h2>
+          </div>
+          <p class="sec-sub sec-meta" data-edit="sections.documents.sub">Dokumen dan lampiran yang bisa diunduh.</p>
+        </div>
+        <div class="doc-grid" data-list="documents"></div>
+      </section>
+
+      <!-- ============ KONTAK ============ -->
+      <section class="section tone tone-ink contact-wrap" id="kontak">
+        <div class="contact">
+          <div data-reveal>
+            <p class="eyebrow"><span class="dot"></span> 07 — Kontak</p>
+            <h2 class="contact-title cond">Mari<br />bicara</h2>
+            <p class="contact-sub" data-edit="contact.sub">
+              Punya proyek, kolaborasi, atau sekadar ingin bertanya? Kirim pesan
+              — saya senang mendengar ceritamu.
+            </p>
+          </div>
+
+          <div class="contact-list">
+            <a class="hud" href="mailto:halo@namakamu.id" data-edit-href="contact.email" data-reveal>
+              <span class="hud-label">Email</span>
+              <span class="contact-value" data-edit="contact.email">halo@namakamu.id</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="hud" href="https://instagram.com/" data-edit-href="contact.instagram" target="_blank" rel="noopener" data-reveal style="--i: 1">
+              <span class="hud-label">Instagram</span>
+              <span class="contact-value" data-edit="contact.instagramLabel">@namakamu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="hud" href="https://linkedin.com/" data-edit-href="contact.linkedin" target="_blank" rel="noopener" data-reveal style="--i: 2">
+              <span class="hud-label">LinkedIn</span>
+              <span class="contact-value" data-edit="contact.linkedinLabel">/in/namakamu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <div class="hud" data-reveal style="--i: 3">
+              <span class="hud-label">Lokasi</span>
+              <span class="contact-value" data-edit="contact.location">Indonesia</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-wrap tone tone-ink">
+        <div class="footer">
+          <span class="footer-name cond"><span data-brand>Dyah</span>.</span>
+          <p data-edit="footer.tagline">Belajar, bergerak, dan berkarya — satu langkah kecil setiap hari.</p>
+          <p>© <span id="year">2026</span> <span data-edit="footer.copyright">Nama Kamu</span></p>
+        </div>
+      </footer>
+    </main>
+
+    <script src="assets/js/content.js?v=9" defer></script>
+    <script src="assets/js/portrait-switch.js?v=9" defer></script>
+    <script src="assets/js/ambient.js?v=9" defer></script>
+    <script src="assets/js/parallax.js?v=10" defer></script>
+    <script src="assets/js/main.js?v=9" defer></script>
+  </body>
+</html>

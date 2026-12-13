@@ -1,0 +1,28 @@
+# Binari hasil build dan file sementara Go
+*.exe
+*.test
+*.out
+
+# Data runtime
+storage/content.json.bak
+storage/content.json.tmp
+storage/framework/
+storage/*.log
+public/assets/img/uploads/*
+!public/assets/img/uploads/.gitkeep
+
+# Arsip sumber & aset mentah (tidak dipakai saat runtime)
+material velzon/
+*.rar
+
+# Screenshot / eksperimen lokal
+RUSAK*.png
+_*.png
+_preview.html
+WhatsApp Image*.png
+
+# Konfigurasi lokal
+.env
+
+# Dependensi Node lama (opsional)
+node_modules/

@@ -1,0 +1,355 @@
+{
+  "about": {
+    "body": "Di kampus, saya aktif di organisasi dan komunitas — tempat saya belajar mengelola tim, menyusun program, dan berkomunikasi dengan banyak orang. Di luar itu, saya suka merapikan ide menjadi karya: poster, dashboard, tulisan, atau website sederhana.",
+    "closing": "Saya sedang mencari kesempatan untuk belajar lebih banyak lewat magang, proyek kolaboratif, dan kegiatan yang berdampak langsung ke masyarakat.",
+    "facts": [
+      {
+        "label": "Domisili",
+        "value": "Indonesia"
+      },
+      {
+        "label": "Status",
+        "value": "Mahasiswa aktif"
+      },
+      {
+        "label": "Fokus",
+        "value": "Riset \u0026 desain"
+      },
+      {
+        "label": "Bahasa",
+        "value": "Indonesia, Inggris"
+      }
+    ],
+    "lead": "Halo! Saya Nama Kamu, seorang mahasiswa yang percaya bahwa hal-hal baik tumbuh dari rasa ingin tahu dan kebiasaan kecil yang konsisten.",
+    "photo": "assets/img/about.jpg",
+    "photoCaption": "Momen kecil yang bikin belajar terasa hidup.",
+    "sign": "— Nama Kamu"
+  },
+  "appearance": {
+    "accentColor": "#0a7a8c",
+    "backgroundColor": "#eef3f4",
+    "brandName": "Dyah",
+    "favicon": "assets/favicon.svg",
+    "textColor": "#002fff"
+  },
+  "certificateInfo": {
+    "desc": "Kumpulan sertifikat dari pelatihan, kompetisi, dan program kemahasiswaan yang membentuk cara saya bekerja hari ini.",
+    "eyebrow": "Sertifikat \u0026 pelatihan",
+    "facts": [
+      {
+        "label": "Total",
+        "value": "12+"
+      },
+      {
+        "label": "Periode",
+        "value": "2023–2026"
+      },
+      {
+        "label": "Penerbit",
+        "value": "6 institusi"
+      }
+    ],
+    "titleBottom": "terus bertumbuh.",
+    "titleTop": "Terus belajar,"
+  },
+  "certificates": [
+    {
+      "photo": "assets/img/cert-1.jpg",
+      "title": "Sertifikat 1"
+    },
+    {
+      "photo": "assets/img/cert-2.jpg",
+      "title": "Sertifikat 2"
+    },
+    {
+      "photo": "assets/img/cert-3.jpg",
+      "title": "Sertifikat 3"
+    }
+  ],
+  "contact": {
+    "email": "halo@namakamu.id",
+    "instagram": "https://instagram.com/",
+    "instagramLabel": "@namakamu",
+    "linkedin": "https://linkedin.com/",
+    "linkedinLabel": "/in/namakamu",
+    "location": "Indonesia",
+    "sub": "Punya proyek, kolaborasi, atau sekadar ingin bertanya? Kirim pesan — saya senang mendengar ceritamu."
+  },
+  "documents": [],
+  "footer": {
+    "copyright": "Nama Kamu",
+    "tagline": "Belajar, bergerak, dan berkarya — satu langkah kecil setiap hari."
+  },
+  "gallery": [
+    {
+      "alt": "Dokumentasi kegiatan 1",
+      "photo": "assets/img/gallery-1.jpg"
+    },
+    {
+      "alt": "Dokumentasi kegiatan 2",
+      "photo": "assets/img/gallery-2.jpg"
+    },
+    {
+      "alt": "Dokumentasi kegiatan 3",
+      "photo": "assets/img/gallery-3.jpg"
+    },
+    {
+      "alt": "Dokumentasi kegiatan 4",
+      "photo": "assets/img/gallery-4.jpg"
+    }
+  ],
+  "hero": {
+    "firstName": "Dyah",
+    "lastName": "Ayu",
+    "lede": "",
+    "location": "Trenggalek",
+    "photo": "assets/img/hero-cutout.webp?v=5",
+    "photoAlt": "assets/img/hero-2-cutout.webp?v=5",
+    "photoMode": "dual",
+    "role": "Mahasiswa · Fisioterapi"
+  },
+  "heroPanels": {
+    "focusLabel": "Fokus",
+    "focusSub": "FIsioterapi",
+    "focusTitle": "Riset · Belajar · Organisasi",
+    "stats": [
+      {
+        "label": "Organisasi",
+        "value": "3"
+      },
+      {
+        "label": "Karya",
+        "value": "6"
+      },
+      {
+        "label": "Sertifikat",
+        "value": "12"
+      }
+    ],
+    "statsLabel": "Rekap",
+    "statusLabel": "Saat ini",
+    "statusSub": "Semester 1 · IIK Bhakta",
+    "statusTitle": "Mahasiswa aktif"
+  },
+  "navbar": {
+    "blur": 28,
+    "color": "#ffffff",
+    "ctaHref": "#kontak",
+    "ctaLabel": "Kontak",
+    "links": [
+      {
+        "href": "#tentang",
+        "label": "Tentang"
+      },
+      {
+        "href": "#organisasi",
+        "label": "Organisasi"
+      },
+      {
+        "href": "#skill",
+        "label": "Skill"
+      },
+      {
+        "href": "#sertifikat",
+        "label": "Sertifikat"
+      },
+      {
+        "href": "#karya",
+        "label": "Karya"
+      },
+      {
+        "href": "#dokumen",
+        "label": "Dokumen"
+      }
+    ],
+    "transparency": 50
+  },
+  "organizations": [
+    {
+      "desc": "Memimpin tim kecil untuk produksi konten, dokumentasi acara, dan pengelolaan media sosial organisasi.",
+      "name": "Himpunan Mahasiswa",
+      "photo": "assets/img/org-1.jpg",
+      "role": "Ketua Divisi Media",
+      "tags": [
+        "Kepemimpinan",
+        "Konten",
+        "Tim"
+      ],
+      "year": "2024"
+    },
+    {
+      "desc": "Menyusun rundown, mengatur kebutuhan logistik, dan menjaga komunikasi antar divisi selama rangkaian acara.",
+      "name": "BEM Fakultas",
+      "photo": "assets/img/org-2.jpg",
+      "role": "Koordinator Acara",
+      "tags": [
+        "Manajemen",
+        "Koordinasi",
+        "Acara"
+      ],
+      "year": "2023"
+    },
+    {
+      "desc": "Mendampingi anak-anak belajar membaca dan berhitung, sambil menyiapkan materi yang sederhana dan menyenangkan.",
+      "name": "Komunitas Belajar",
+      "photo": "assets/img/org-3.jpg",
+      "role": "Relawan Pengajar",
+      "tags": [
+        "Edukasi",
+        "Relawan",
+        "Komunitas"
+      ],
+      "year": "2023"
+    }
+  ],
+  "projects": [
+    {
+      "category": "Data",
+      "desc": "Dasbor sederhana untuk memantau program kerja, partisipasi anggota, dan realisasi anggaran dalam satu halaman.",
+      "link": "#kontak",
+      "photo": "assets/img/project-1.jpg",
+      "tags": [
+        "Spreadsheet",
+        "Looker Studio"
+      ],
+      "title": "Dashboard Kegiatan Organisasi",
+      "year": "2025"
+    },
+    {
+      "category": "Desain",
+      "desc": "Rangkaian poster dan konten media sosial untuk membuka percakapan tentang kesehatan mental di lingkungan kampus.",
+      "link": "#kontak",
+      "photo": "assets/img/project-2.jpg",
+      "tags": [
+        "Canva",
+        "Copywriting"
+      ],
+      "title": "Kampanye Kesehatan Mental",
+      "year": "2025"
+    },
+    {
+      "category": "Web",
+      "desc": "Situs satu halaman untuk memperkenalkan komunitas, kegiatan, dan cara bergabung — dibuat ringan dan mudah dirawat.",
+      "link": "#kontak",
+      "photo": "assets/img/project-3.jpg",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "title": "Website Profil Komunitas",
+      "year": "2024"
+    },
+    {
+      "category": "Edukasi",
+      "desc": "Materi belajar ringkas berbentuk PDF interaktif untuk kegiatan relawan, dilengkapi latihan dan lembar refleksi.",
+      "link": "#kontak",
+      "photo": "assets/img/project-4.jpg",
+      "tags": [
+        "Desain Materi",
+        "Fasilitasi"
+      ],
+      "title": "Modul Edukasi Digital",
+      "year": "2024"
+    },
+    {
+      "category": "Media",
+      "desc": "Aftermovie singkat dari rangkaian acara kampus: pengambilan gambar, penyuntingan, dan penataan musik.",
+      "link": "#kontak",
+      "photo": "assets/img/project-5.jpg",
+      "tags": [
+        "Videografi",
+        "Editing"
+      ],
+      "title": "Video Dokumentasi Acara",
+      "year": "2024"
+    },
+    {
+      "category": "Web",
+      "desc": "Aplikasi absensi berbasis spreadsheet dan formulir online untuk kegiatan organisasi dengan rekap otomatis.",
+      "link": "#kontak",
+      "photo": "assets/img/project-6.jpg",
+      "tags": [
+        "Google Forms",
+        "Apps Script"
+      ],
+      "title": "Sistem Absensi Sederhana",
+      "year": "2023"
+    }
+  ],
+  "sections": {
+    "about": {
+      "eyebrow": "01 — Profil",
+      "sub": "Kenalan dulu, biar nyambung.",
+      "title": "Tentang"
+    },
+    "certificates": {
+      "eyebrow": "04 — Pencapaian",
+      "sub": "Bukti belajar, bukan sekadar hiasan.",
+      "title": "Sertifikat"
+    },
+    "documents": {
+      "eyebrow": "06 - Dokumen",
+      "sub": "Dokumen dan lampiran yang bisa diunduh.",
+      "title": "Berkas"
+    },
+    "gallery": {
+      "eyebrow": "Galeri kegiatan",
+      "note": "Geser untuk melihat momen lainnya."
+    },
+    "organizations": {
+      "eyebrow": "02 — Pengalaman",
+      "sub": "Peran, tim, dan pelajarannya.",
+      "title": "Organisasi"
+    },
+    "projects": {
+      "eyebrow": "05 — Portofolio",
+      "sub": "Proyek pilihan, dari ide ke hasil.",
+      "title": "Karya"
+    },
+    "skills": {
+      "eyebrow": "03 — Kemampuan",
+      "sub": "Yang saya pakai untuk bikin karya.",
+      "title": "Skill"
+    }
+  },
+  "site": {
+    "eyebrow": "",
+    "title": "Dyah Ayu"
+  },
+  "skills": [
+    {
+      "desc": "Mengubah data dan temuan lapangan menjadi insight yang mudah dipahami dan bisa dipakai untuk mengambil keputusan.",
+      "icon": "i-layers",
+      "tags": [
+        "Excel",
+        "SPSS",
+        "Looker Studio",
+        "Notion"
+      ],
+      "title": "Riset \u0026 Analisis"
+    },
+    {
+      "desc": "Merancang visual yang bersih dan komunikatif — dari poster, feed media sosial, sampai prototipe antarmuka.",
+      "icon": "i-pen",
+      "tags": [
+        "Figma",
+        "Canva",
+        "Illustrator",
+        "CapCut"
+      ],
+      "title": "Desain \u0026 Konten"
+    },
+    {
+      "desc": "Menjaga tim tetap satu arah: presentasi, koordinasi lintas divisi, dan dokumentasi yang rapi.",
+      "icon": "i-mic",
+      "tags": [
+        "Public Speaking",
+        "Manajemen Proyek",
+        "Leadership",
+        "Dokumentasi"
+      ],
+      "title": "Komunikasi \u0026 Kolaborasi"
+    }
+  ]
+}

@@ -1,0 +1,976 @@
+<!doctype html>
+<html
+  lang="id"
+  data-layout="vertical"
+  data-topbar="light"
+  data-sidebar="dark"
+  data-sidebar-size="lg"
+  data-sidebar-image="none"
+  data-preloader="disable"
+  data-layout-mode="light"
+  data-layout-width="fluid"
+  data-layout-position="fixed"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin — Portfolio</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Velzon (Material) assets -->
+    <link href="assets/velzon/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/velzon/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/velzon/css/app.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/velzon/css/custom.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Penyesuaian panel admin -->
+    <link rel="stylesheet" href="assets/css/admin.css?v=10" />
+  </head>
+
+  <body>
+    <!-- ============ LOGIN ============ -->
+    <section class="login" id="login">
+      <div class="login-card card border-0 shadow-lg">
+        <div class="card-body p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="avatar-md mx-auto mb-3">
+              <span class="avatar-title bg-soft-primary text-primary rounded-circle fs-24">
+                <i class="ri-shield-user-line"></i>
+              </span>
+            </div>
+            <h4 class="mb-1">Panel Admin</h4>
+            <p class="text-muted mb-0">Masuk untuk mengelola portfolio</p>
+          </div>
+
+          <form id="loginForm" autocomplete="on">
+            <div class="mb-3">
+              <label class="form-label" for="password">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+                required
+              />
+            </div>
+
+            <button class="btn btn-success w-100" type="submit" id="loginBtn">
+              <i class="ri-login-box-line align-bottom me-1"></i> Masuk
+            </button>
+            <p class="login-error text-danger fs-13 mt-3 mb-0" id="loginError" role="alert"></p>
+          </form>
+
+          <div class="text-center mt-4">
+            <a class="link-primary fs-13" href="/">← Kembali ke website</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <div class="app" id="app" hidden>
+      <div id="layout-wrapper">
+        <!-- ===== Topbar ===== -->
+        <header id="page-topbar">
+          <div class="layout-width">
+            <div class="navbar-header">
+              <div class="d-flex align-items-center">
+                <button
+                  type="button"
+                  class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger shadow-none"
+                  id="topnav-hamburger-icon"
+                  aria-label="Buka menu"
+                >
+                  <span class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                </button>
+
+                <span class="admin-topbar-brand d-inline-flex d-lg-none align-items-center ms-2">
+                  Panel Admin
+                  <span class="badge bg-soft-success text-success ms-2 fs-10">Admin</span>
+                </span>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-sm btn-light" href="/" target="_blank" rel="noopener">
+                  <i class="ri-external-link-line align-bottom me-1"></i>
+                  <span class="d-none d-sm-inline">Lihat situs</span>
+                </a>
+                <button class="btn btn-sm btn-light" type="button" id="logoutBtn">
+                  <i class="ri-logout-box-r-line align-bottom me-1"></i>
+                  <span class="d-none d-sm-inline">Keluar</span>
+                </button>
+                <button class="btn btn-sm btn-success" type="button" id="saveBtn" title="Unggah foto/berkas baru lalu simpan semua perubahan">
+                  <i class="ri-save-3-line align-bottom me-1"></i> Simpan
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="vertical-overlay"></div>
+
+        <!-- ===== Sidebar ===== -->
+        <div class="app-menu navbar-menu">
+          <div class="navbar-brand-box">
+            <a href="/" class="logo logo-light">
+              <span class="logo-sm">
+                <span class="admin-brand admin-brand-sm">D<span class="brand-dot">.</span></span>
+              </span>
+              <span class="logo-lg">
+                <span class="admin-brand"><span data-edit-brand>Nama</span><span class="brand-dot">.</span></span>
+              </span>
+            </a>
+          </div>
+
+          <div id="scrollbar">
+            <div class="container-fluid">
+              <div id="two-column-menu"></div>
+              <ul class="navbar-nav" id="navbar-nav">
+                <li class="menu-title"><span>Konten</span></li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-nama">
+                    <i class="ri-palette-line"></i> <span>Nama &amp; Warna</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-identitas">
+                    <i class="ri-user-smile-line"></i> <span>Identitas</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-tampilan">
+                    <i class="ri-paint-brush-line"></i> <span>Tampilan</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-navbar">
+                    <i class="ri-layout-top-line"></i> <span>Navbar</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-tentang">
+                    <i class="ri-file-user-line"></i> <span>Tentang</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-organisasi">
+                    <i class="ri-team-line"></i> <span>Organisasi</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-galeri">
+                    <i class="ri-image-2-line"></i> <span>Galeri</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-skill">
+                    <i class="ri-medal-line"></i> <span>Skill</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-sertifikat">
+                    <i class="ri-award-line"></i> <span>Sertifikat</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-karya">
+                    <i class="ri-briefcase-4-line"></i> <span>Karya</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-dokumen">
+                    <i class="ri-folder-download-line"></i> <span>Dokumen</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-kontak">
+                    <i class="ri-contacts-line"></i> <span>Kontak</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link menu-link" href="#sec-footer">
+                    <i class="ri-settings-3-line"></i> <span>Footer &amp; SEO</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Main content ===== -->
+        <div class="main-content">
+          <div class="page-content">
+            <div class="container-fluid">
+              <!-- page title -->
+              <div class="row">
+                <div class="col-12">
+                  <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                    <div>
+                      <h4 class="mb-1">Kontrol Admin</h4>
+                      <p class="text-muted mb-0 fs-13">
+                        Ubah konten dan tampilan website dari satu tempat. Foto dan
+                        berkas baru akan diunggah saat Anda klik <strong>Simpan</strong>.
+                      </p>
+                    </div>
+                    <div class="page-title-right mt-3 mt-sm-0">
+                      <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="/">Website</a></li>
+                        <li class="breadcrumb-item active">Admin</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================= NAMA & WARNA ================= -->
+              <section class="card section-card" id="sec-nama">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Nama &amp; Warna</h4>
+                    <p class="text-muted mb-0 fs-13">
+                      Atur nama di navbar, nama besar di bagian Dyah, dan warna teks.
+                    </p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="brandName">Nama di navbar</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="brandName"
+                        data-key="appearance.brandName"
+                        placeholder="Dyah"
+                      />
+                      <div class="form-text">Tampil di navbar dan footer. Titik aksen ditambahkan otomatis.</div>
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="textColor">Warna teks</label>
+                      <input
+                        type="color"
+                        class="form-control form-control-color admin-color"
+                        id="textColor"
+                        data-key="appearance.textColor"
+                        value="#0b1026"
+                      />
+                      <div class="form-text">
+                        Mengatur teks di bagian terang. Bagian gelap tetap memakai teks terang agar mudah dibaca.
+                      </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="firstName">Nama depan (bagian Dyah)</label>
+                      <input type="text" class="form-control" id="firstName" data-key="hero.firstName" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="lastName">Nama belakang (bagian Dyah)</label>
+                      <input type="text" class="form-control" id="lastName" data-key="hero.lastName" />
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label">Pratinjau nama &amp; warna</label>
+                      <div class="theme-preview" id="themePreview">
+                        <span class="theme-preview-brand">Dyah<span>.</span></span>
+                        <span class="theme-preview-hero" id="heroNamePreview">Dyah Ayu</span>
+                        <p>Contoh teks dengan warna yang dipilih.</p>
+                        <span class="theme-preview-btn">Tombol aksen</span>
+                      </div>
+                      <div class="form-text">Pratinjau warna teks, nama navbar, dan nama hero sebelum disimpan.</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- ================= IDENTITAS ================= -->
+              <section class="card section-card" id="sec-identitas">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Identitas</h4>
+                    <p class="text-muted mb-0 fs-13">Nama, hero, foto profil, dan panel ringkas.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label">Foto profil (hero)</label>
+                      <div class="photo-row">
+                        <img
+                          class="photo-preview photo-preview-hero"
+                          id="heroPreview"
+                          data-preview-key="hero.photo"
+                          src="assets/img/hero-cutout.webp?v=9"
+                          alt="Pratinjau foto"
+                        />
+                        <div class="flex-grow-1">
+                          <input
+                            type="file"
+                            class="form-control form-control-sm"
+                            data-upload-key="hero.photo"
+                            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                          />
+                          <div class="form-text">
+                            Pakai PNG/WebP transparan (latar dihapus) agar menyatu dengan halaman. Maks 8 MB.
+                          </div>
+                        </div>
+                      </div>
+                      <input type="hidden" data-key="hero.photo" id="heroPhotoPath" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label">Foto profil (versi teal / switch)</label>
+                      <div class="photo-row">
+                        <img
+                          class="photo-preview photo-preview-hero"
+                          id="heroAltPreview"
+                          data-preview-key="hero.photoAlt"
+                          src="assets/img/hero-2-cutout.webp?v=9"
+                          alt="Pratinjau foto versi teal"
+                        />
+                        <div class="flex-grow-1">
+                          <input
+                            type="file"
+                            class="form-control form-control-sm"
+                            data-upload-key="hero.photoAlt"
+                            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                          />
+                          <div class="form-text">
+                            Foto kedua untuk animasi switch, juga sebaiknya transparan. Pose dan posisi sebaiknya
+                            mirip foto utama.
+                          </div>
+                        </div>
+                      </div>
+                      <input type="hidden" data-key="hero.photoAlt" id="heroPhotoAltPath" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="heroPhotoMode">Mode foto hero</label>
+                      <select class="form-select" id="heroPhotoMode" data-key="hero.photoMode">
+                        <option value="dual">2 foto — tampilkan tombol ganti potret</option>
+                        <option value="single">1 foto — hanya foto utama</option>
+                      </select>
+                      <div class="form-text">
+                        Mode 1 foto menyembunyikan foto kedua dan tombol switch di halaman utama.
+                      </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="eyebrow">Eyebrow hero</label>
+                      <input type="text" class="form-control" id="eyebrow" data-key="site.eyebrow" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="location">Lokasi</label>
+                      <input type="text" class="form-control" id="location" data-key="hero.location" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="role">Peran / status</label>
+                      <input type="text" class="form-control" id="role" data-key="hero.role" />
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label" for="lede">Teks perkenalan (hero)</label>
+                      <textarea class="form-control" id="lede" data-key="hero.lede" rows="3"></textarea>
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="statusTitle">Panel: status (judul)</label>
+                      <input type="text" class="form-control" id="statusTitle" data-key="heroPanels.statusTitle" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="statusSub">Panel: status (keterangan)</label>
+                      <input type="text" class="form-control" id="statusSub" data-key="heroPanels.statusSub" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="focusTitle">Panel: fokus (judul)</label>
+                      <input type="text" class="form-control" id="focusTitle" data-key="heroPanels.focusTitle" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="focusSub">Panel: fokus (keterangan)</label>
+                      <input type="text" class="form-control" id="focusSub" data-key="heroPanels.focusSub" />
+                    </div>
+
+                    <div class="col-lg-4">
+                      <label class="form-label" for="stat0">Rekap: organisasi</label>
+                      <input type="text" class="form-control" id="stat0" data-key="heroPanels.stats.0.value" />
+                    </div>
+                    <div class="col-lg-4">
+                      <label class="form-label" for="stat1">Rekap: karya</label>
+                      <input type="text" class="form-control" id="stat1" data-key="heroPanels.stats.1.value" />
+                    </div>
+                    <div class="col-lg-4">
+                      <label class="form-label" for="stat2">Rekap: sertifikat</label>
+                      <input type="text" class="form-control" id="stat2" data-key="heroPanels.stats.2.value" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="siteTitle">Judul situs (tab browser)</label>
+                      <input type="text" class="form-control" id="siteTitle" data-key="site.title" />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- ================= TAMPILAN ================= -->
+              <section class="card section-card" id="sec-tampilan">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Tampilan</h4>
+                    <p class="text-muted mb-0 fs-13">Kontrol ikon tab, warna aksen, dan warna latar halaman.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label">Ikon tab (favicon)</label>
+                      <div class="photo-row">
+                        <img
+                          class="photo-preview favicon-preview"
+                          data-preview-key="appearance.favicon"
+                          src="assets/favicon.svg"
+                          alt="Pratinjau ikon tab"
+                        />
+                        <div class="flex-grow-1">
+                          <input
+                            type="file"
+                            class="form-control form-control-sm"
+                            data-upload-key="appearance.favicon"
+                            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                          />
+                          <div class="form-text">PNG/JPG/WebP persegi (disarankan 512×512). Maks 8 MB.</div>
+                        </div>
+                      </div>
+                      <input type="hidden" data-key="appearance.favicon" id="faviconPath" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <div class="row g-3">
+                        <div class="col-sm-6">
+                          <label class="form-label" for="accentColor">Warna aksen</label>
+                          <input
+                            type="color"
+                            class="form-control form-control-color admin-color"
+                            id="accentColor"
+                            data-key="appearance.accentColor"
+                            value="#0a7a8c"
+                          />
+                          <div class="form-text">Dipakai pada titik brand dan elemen aksen.</div>
+                        </div>
+                        <div class="col-sm-6">
+                          <label class="form-label" for="backgroundColor">Warna latar halaman</label>
+                          <input
+                            type="color"
+                            class="form-control form-control-color admin-color"
+                            id="backgroundColor"
+                            data-key="appearance.backgroundColor"
+                            value="#eef3f4"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- ================= NAVBAR ================= -->
+              <section class="card section-card" id="sec-navbar">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Navbar</h4>
+                    <p class="text-muted mb-0 fs-13">Atur warna kaca, transparansi, dan blur navbar.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="navbarColor">Warna navbar</label>
+                      <input
+                        type="color"
+                        class="form-control form-control-color admin-color"
+                        id="navbarColor"
+                        data-key="navbar.color"
+                        value="#ffffff"
+                      />
+                      <div class="form-text">Warna dasar lapisan kaca. Muncul sesuai tingkat transparansi.</div>
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="navbarBlur">
+                        Blur <output class="text-primary fw-semibold" id="navbarBlurOut">28px</output>
+                      </label>
+                      <input
+                        type="range"
+                        class="form-range"
+                        id="navbarBlur"
+                        data-key="navbar.blur"
+                        min="0"
+                        max="60"
+                        step="1"
+                        value="28"
+                      />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="navbarTransparency">
+                        Transparansi
+                        <output class="text-primary fw-semibold" id="navbarTransparencyOut">100%</output>
+                      </label>
+                      <input
+                        type="range"
+                        class="form-range"
+                        id="navbarTransparency"
+                        data-key="navbar.transparency"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="100"
+                      />
+                      <div class="form-text">0% = pekat, 100% = benar-benar transparan (blur tetap aktif).</div>
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label">Pratinjau navbar</label>
+                      <div class="nav-preview" id="navbarPreview" aria-hidden="true">
+                        <div class="nav-preview-bar">
+                          <span class="nav-preview-brand">Nama.</span>
+                          <span class="nav-preview-links">Beranda · Tentang · Karya</span>
+                        </div>
+                      </div>
+                      <div class="form-text">Contoh tampilan kaca di atas latar berwarna.</div>
+                    </div>
+                  </div>
+
+                  <h6 class="subhead">Tombol CTA</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="navbarCtaLabel">Label tombol</label>
+                      <input type="text" class="form-control" id="navbarCtaLabel" data-key="navbar.ctaLabel" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="navbarCtaHref">Tautan tombol</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="navbarCtaHref"
+                        data-key="navbar.ctaHref"
+                        placeholder="#kontak atau https://..."
+                      />
+                    </div>
+                  </div>
+
+                  <h6 class="subhead">Tautan menu</h6>
+                  <div data-list-editor="navbarLinks"></div>
+                </div>
+              </section>
+
+              <!-- ================= TENTANG ================= -->
+              <section class="card section-card" id="sec-tentang">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Tentang</h4>
+                    <p class="text-muted mb-0 fs-13">Paragraf profil, foto, dan fakta singkat.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h6 class="subhead">Judul bagian</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="aboutEyebrow">Eyebrow</label>
+                      <input type="text" class="form-control" id="aboutEyebrow" data-key="sections.about.eyebrow" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="aboutTitle">Judul</label>
+                      <input type="text" class="form-control" id="aboutTitle" data-key="sections.about.title" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="aboutSub">Subjudul</label>
+                      <input type="text" class="form-control" id="aboutSub" data-key="sections.about.sub" />
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mt-1">
+                    <div class="col-12">
+                      <label class="form-label" for="aboutLead">Paragraf pembuka</label>
+                      <textarea class="form-control" id="aboutLead" data-key="about.lead" rows="3"></textarea>
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="aboutBody">Paragraf kedua</label>
+                      <textarea class="form-control" id="aboutBody" data-key="about.body" rows="3"></textarea>
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="aboutClosing">Paragraf penutup</label>
+                      <textarea class="form-control" id="aboutClosing" data-key="about.closing" rows="3"></textarea>
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="aboutSign">Tanda tangan</label>
+                      <input type="text" class="form-control" id="aboutSign" data-key="about.sign" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="aboutCaption">Keterangan foto</label>
+                      <input type="text" class="form-control" id="aboutCaption" data-key="about.photoCaption" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label">Foto bagian Tentang</label>
+                      <div class="photo-row">
+                        <img
+                          class="photo-preview photo-preview-wide"
+                          data-preview-key="about.photo"
+                          src="assets/img/about.jpg"
+                          alt="Pratinjau foto tentang"
+                        />
+                        <div class="flex-grow-1">
+                          <input
+                            type="file"
+                            class="form-control form-control-sm"
+                            data-upload-key="about.photo"
+                            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                          />
+                          <div class="form-text">Foto kegiatan atau suasana kerja.</div>
+                        </div>
+                      </div>
+                      <input type="hidden" data-key="about.photo" />
+                    </div>
+                  </div>
+
+                  <h6 class="subhead">Fakta singkat</h6>
+                  <div data-list-editor="aboutFacts"></div>
+                </div>
+              </section>
+
+              <!-- ================= ORGANISASI ================= -->
+              <section class="card section-card" id="sec-organisasi">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Organisasi</h4>
+                    <p class="text-muted mb-0 fs-13">Pengalaman organisasi beserta foto dan tag.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h6 class="subhead">Judul bagian</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="orgEyebrow">Eyebrow</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="orgEyebrow"
+                        data-key="sections.organizations.eyebrow"
+                      />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="orgTitle">Judul</label>
+                      <input type="text" class="form-control" id="orgTitle" data-key="sections.organizations.title" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="orgSub">Subjudul</label>
+                      <input type="text" class="form-control" id="orgSub" data-key="sections.organizations.sub" />
+                    </div>
+                  </div>
+
+                  <div data-list-editor="organizations"></div>
+                </div>
+              </section>
+
+              <!-- ================= GALERI ================= -->
+              <section class="card section-card" id="sec-galeri">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Galeri kegiatan</h4>
+                    <p class="text-muted mb-0 fs-13">Foto-foto dokumentasi kegiatan.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h6 class="subhead">Judul bagian</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="galleryEyebrow">Eyebrow</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="galleryEyebrow"
+                        data-key="sections.gallery.eyebrow"
+                      />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="galleryNote">Catatan</label>
+                      <input type="text" class="form-control" id="galleryNote" data-key="sections.gallery.note" />
+                    </div>
+                  </div>
+
+                  <div data-list-editor="gallery"></div>
+                </div>
+              </section>
+
+              <!-- ================= SKILL ================= -->
+              <section class="card section-card" id="sec-skill">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Skill</h4>
+                    <p class="text-muted mb-0 fs-13">Kemampuan, ikon, deskripsi, dan tools.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h6 class="subhead">Judul bagian</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="skillEyebrow">Eyebrow</label>
+                      <input type="text" class="form-control" id="skillEyebrow" data-key="sections.skills.eyebrow" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="skillTitle">Judul</label>
+                      <input type="text" class="form-control" id="skillTitle" data-key="sections.skills.title" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="skillSub">Subjudul</label>
+                      <input type="text" class="form-control" id="skillSub" data-key="sections.skills.sub" />
+                    </div>
+                  </div>
+
+                  <div data-list-editor="skills"></div>
+                </div>
+              </section>
+
+              <!-- ================= SERTIFIKAT ================= -->
+              <section class="card section-card" id="sec-sertifikat">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Sertifikat</h4>
+                    <p class="text-muted mb-0 fs-13">
+                      Foto sertifikat (tampil di carousel) dan teks pendukung.
+                    </p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h6 class="subhead">Judul bagian</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="certSectionEyebrow">Eyebrow</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="certSectionEyebrow"
+                        data-key="sections.certificates.eyebrow"
+                      />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="certSectionTitle">Judul</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="certSectionTitle"
+                        data-key="sections.certificates.title"
+                      />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="certSectionSub">Subjudul</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="certSectionSub"
+                        data-key="sections.certificates.sub"
+                      />
+                    </div>
+                  </div>
+
+                  <div data-list-editor="certificates"></div>
+
+                  <h6 class="subhead">Teks bagian Sertifikat</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="certEyebrow">Eyebrow</label>
+                      <input type="text" class="form-control" id="certEyebrow" data-key="certificateInfo.eyebrow" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="certTop">Judul baris 1</label>
+                      <input type="text" class="form-control" id="certTop" data-key="certificateInfo.titleTop" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="certBottom">Judul baris 2</label>
+                      <input type="text" class="form-control" id="certBottom" data-key="certificateInfo.titleBottom" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="certDesc">Deskripsi</label>
+                      <textarea class="form-control" id="certDesc" data-key="certificateInfo.desc" rows="3"></textarea>
+                    </div>
+                  </div>
+
+                  <h6 class="subhead">Fakta sertifikat</h6>
+                  <div data-list-editor="certificateFacts"></div>
+                </div>
+              </section>
+
+              <!-- ================= KARYA ================= -->
+              <section class="card section-card" id="sec-karya">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Karya</h4>
+                    <p class="text-muted mb-0 fs-13">Proyek/portofolio beserta foto, tag, dan tautan.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h6 class="subhead">Judul bagian</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="projectEyebrow">Eyebrow</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="projectEyebrow"
+                        data-key="sections.projects.eyebrow"
+                      />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="projectTitle">Judul</label>
+                      <input type="text" class="form-control" id="projectTitle" data-key="sections.projects.title" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="projectSub">Subjudul</label>
+                      <input type="text" class="form-control" id="projectSub" data-key="sections.projects.sub" />
+                    </div>
+                  </div>
+
+                  <div data-list-editor="projects"></div>
+                </div>
+              </section>
+
+              <!-- ================= DOKUMEN ================= -->
+              <section class="card section-card" id="sec-dokumen">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Dokumen</h4>
+                    <p class="text-muted mb-0 fs-13">Berkas PDF/gambar untuk diunduh pengunjung. Unggahan diproses saat klik Simpan.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h6 class="subhead">Judul bagian</h6>
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="documentsEyebrow">Eyebrow</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="documentsEyebrow"
+                        data-key="sections.documents.eyebrow"
+                      />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="documentsTitle">Judul</label>
+                      <input type="text" class="form-control" id="documentsTitle" data-key="sections.documents.title" />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="documentsSub">Subjudul</label>
+                      <input type="text" class="form-control" id="documentsSub" data-key="sections.documents.sub" />
+                    </div>
+                  </div>
+
+                  <div data-list-editor="documents"></div>
+                </div>
+              </section>
+
+              <!-- ================= KONTAK ================= -->
+              <section class="card section-card" id="sec-kontak">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Kontak</h4>
+                    <p class="text-muted mb-0 fs-13">Email dan tautan sosial di bagian Kontak.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-lg-6">
+                      <label class="form-label" for="email">Email</label>
+                      <input type="email" class="form-control" id="email" data-key="contact.email" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="contactLocation">Lokasi kontak</label>
+                      <input type="text" class="form-control" id="contactLocation" data-key="contact.location" />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="instagram">URL Instagram</label>
+                      <input type="url" class="form-control" id="instagram" data-key="contact.instagram" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="instagramLabel">Label Instagram</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="instagramLabel"
+                        data-key="contact.instagramLabel"
+                      />
+                    </div>
+
+                    <div class="col-lg-6">
+                      <label class="form-label" for="linkedin">URL LinkedIn</label>
+                      <input type="url" class="form-control" id="linkedin" data-key="contact.linkedin" />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="linkedinLabel">Label LinkedIn</label>
+                      <input type="text" class="form-control" id="linkedinLabel" data-key="contact.linkedinLabel" />
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label" for="contactSub">Teks pengantar kontak</label>
+                      <textarea class="form-control" id="contactSub" data-key="contact.sub" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- ================= FOOTER & SEO ================= -->
+              <section class="card section-card" id="sec-footer">
+                <div class="card-header">
+                  <div>
+                    <h4 class="card-title mb-1">Footer &amp; SEO</h4>
+                    <p class="text-muted mb-0 fs-13">Judul tab browser dan teks footer.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label" for="footerTagline">Tagline footer</label>
+                      <textarea class="form-control" id="footerTagline" data-key="footer.tagline" rows="3"></textarea>
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" for="footerCopyright">Nama hak cipta</label>
+                      <input type="text" class="form-control" id="footerCopyright" data-key="footer.copyright" />
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-sm-6">
+                  <span id="footerYear">2026</span> — Panel Admin Portfolio
+                </div>
+                <div class="col-sm-6">
+                  <div class="text-sm-end d-none d-sm-block">
+                    Tema admin: Velzon (Material)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="assets/velzon/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/admin.js?v=10" defer></script>
+  </body>
+</html>
