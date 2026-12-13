@@ -465,7 +465,10 @@
     applyNavbarSettings(content.navbar);
     applyNavbarContent(
       content.navbar,
-      Array.isArray(content.documents) && content.documents.length > 0
+      Array.isArray(content.documents) &&
+        content.documents.some(function (item) {
+          return item && typeof item.file === 'string' && item.file.trim();
+        })
     );
     applyHeroMode(content.hero);
 
