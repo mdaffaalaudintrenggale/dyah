@@ -1,10 +1,12 @@
 package bootstrap
 
 import (
+	"net/url"
 	"strconv"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
+	"go.laravel.com/middleware"
 
 	"dyah/routes"
 )
@@ -35,6 +37,17 @@ func Options() laravel.Options {
 			if env.String("SERVER_HOST", "") == "" {
 				cfg.Server.Host = "0.0.0.0"
 			}
+		},
+		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			// APP_URL bisa berbeda dari host yang diteruskan Vercel ke function
+			// (host deployment/preview). Trust keduanya agar /admin dan /api/*
+			// tidak ditolak dengan 400 Bad Request.
+			hosts := []string{}
+			if parsed, err := url.Parse(cfg.App.URL); err == nil && parsed.Hostname() != "" {
+				hosts = append(hosts, parsed.Hostname())
+			}
+			hosts = append(hosts, "*.vercel.app")
+			m.Replace(middleware.TrustHosts{Hosts: hosts})
 		},
 	}
 }

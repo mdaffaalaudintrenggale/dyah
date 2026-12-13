@@ -76,6 +76,11 @@ ADMIN_PASSWORD=admin123
 APP_URL=https://<project>.vercel.app
 ```
 
+Panel admin ada di `https://<project>.vercel.app/admin` (alternatif:
+`/admin.html`). Middleware host menerima domain `APP_URL` dan semua subdomain
+`*.vercel.app`, sehingga domain deployment/preview Vercel tetap bisa mengakses
+API admin.
+
 Batas Vercel yang perlu diketahui:
 
 - Fungsi server membatasi body request sekitar **4,5 MB**, jadi upload foto/PDF
