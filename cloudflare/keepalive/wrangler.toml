@@ -1,0 +1,10 @@
+name = "dyah-supabase-keepalive"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Ping setiap 6 jam agar project Supabase free tidak di-pause karena tidak aktif.
+[triggers]
+crons = ["0 */6 * * *"]
+
+[vars]
+SUPABASE_URL = "https://bvrggpxcntkmrvhslnik.supabase.co"
