@@ -20,8 +20,10 @@
   let rafId = 0;
   // Di layar sempit gerakan dikurangi agar tidak terasa berlebihan.
   let strength = 1;
+  let narrow = false;
 
   function syncStrength() {
+    narrow = window.innerWidth < 900;
     strength = window.innerWidth < 760 ? 0.68 : 1;
   }
 
@@ -47,7 +49,7 @@
       add(hero.querySelector('.hero-contours'), 0.28, hero, 210, true);
       add(hero.querySelector('.hero-portrait'), 0.11, hero, 90, true);
       add(hero.querySelector('.hero-intro'), 0.06, hero, 52, true);
-      add(hero.querySelector('.hero-panels'), 0.15, hero, 120, true);
+      if (!narrow) add(hero.querySelector('.hero-panels'), 0.15, hero, 120, true);
     }
 
     // Judul bagian mengambang tipis saat melewati layar.
@@ -60,15 +62,18 @@
 
     // Foto di dalam bingkai: bergeser pelan di balik crop (efek jendela).
     // Bingkai sedikit diperbesar agar tepinya tidak pernah terlihat.
-    const media = document.querySelectorAll(
-      '.about-photo img, .org-media img, .project-media img, .gallery-item img, .carousel img'
-    );
+    // Di layar sempit dilewati agar gulir tetap ringan.
+    if (!narrow) {
+      const media = document.querySelectorAll(
+        '.about-photo img, .org-media img, .project-media img, .gallery-item img, .carousel img'
+      );
 
-    media.forEach(function (img) {
-      img.setAttribute('data-parallax-media', '');
-      img.style.setProperty('--pl-scale', '1.16');
-      add(img, 0.045, img.parentElement, 16);
-    });
+      media.forEach(function (img) {
+        img.setAttribute('data-parallax-media', '');
+        img.style.setProperty('--pl-scale', '1.16');
+        add(img, 0.045, img.parentElement, 16);
+      });
+    }
   }
 
   function render() {

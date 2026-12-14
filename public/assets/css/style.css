@@ -52,7 +52,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Gulir bawaan dibiarkan instan agar geser layar terasa langsung;
+     tautan anchor tetap dianimasikan lewat main.js. */
+  scroll-behavior: auto;
   scroll-padding-top: 96px;
   /* Kanvas gelap: area overscroll di bawah halaman ikut hitam, bukan putih. */
   background: #0b1026;
@@ -86,7 +88,10 @@ body {
   color: var(--ink);
   font: 400 17px/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
+  /* clip (bukan hidden) agar body tidak ikut menjadi wadah gulir,
+     sehingga gulir layar tetap halus di ponsel. */
   overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   min-height: 100svh;
   min-height: 100dvh;
@@ -2282,12 +2287,14 @@ img[data-parallax-media] {
   .nav.is-scrolled .nav-brand,
   .nav-menu-btn {
     padding: 11px 18px;
-    background: var(--nav-bg);
-    border: 1px solid var(--glass-border);
+    /* Latar padat di ponsel: konten di belakang tidak lagi tembus dan
+       membuat tombol terlihat bertabrakan. Tanpa blur agar gulir ringan. */
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    border: 1px solid #0b10261f;
     border-radius: 999px;
-    box-shadow: var(--glass-shadow);
-    -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(170%);
-    backdrop-filter: blur(var(--nav-blur)) saturate(170%);
+    box-shadow: 0 10px 26px -18px #0b102680;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .nav-brand,
@@ -2340,12 +2347,19 @@ img[data-parallax-media] {
 
   .hero {
     min-height: 0;
-    row-gap: 32px;
+    row-gap: 40px;
     padding-top: 96px;
+    padding-bottom: 8px;
   }
 
   .hero-name {
     font-size: clamp(56px, 15vw, 96px);
+  }
+
+  .hero-panels {
+    /* Parallax dimatikan di ponsel supaya kartu tidak bergeser menimpa
+       deretan tombol di bawahnya. */
+    translate: none;
   }
 
   .hero-portrait {
@@ -2364,14 +2378,45 @@ img[data-parallax-media] {
 
   .hero-bar {
     grid-template-columns: 1fr auto;
-    row-gap: 18px;
-    padding-top: 6px;
-    padding-bottom: 24px;
+    gap: 18px 16px;
+    padding-top: 10px;
+    padding-bottom: 28px;
+  }
+
+  .hero-switch {
+    padding: 6px 18px 6px 6px;
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    border: 1px solid var(--rule);
+  }
+
+  .hero-cta {
+    min-height: 48px;
+    padding: 12px 20px;
   }
 
   .hero-social {
     grid-column: 1 / -1;
     justify-self: start;
+    gap: 10px;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .hero-social a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    background: color-mix(in srgb, var(--paper) 70%, transparent);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    opacity: 1;
+  }
+
+  .hero-social a:hover {
+    color: var(--teal);
+    border-color: currentColor;
   }
 
   .projects-grid {
@@ -2468,10 +2513,23 @@ img[data-parallax-media] {
 
   .hero-bar {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hero-switch {
+    justify-self: stretch;
+    justify-content: flex-start;
   }
 
   .hero-cta {
-    justify-self: start;
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+
+  .hero-social {
+    flex-wrap: wrap;
+    justify-self: stretch;
+    gap: 10px;
   }
 
   .carousel-btn {
@@ -2524,13 +2582,20 @@ img[data-parallax-media] {
   .achievement-actions,
   .project-actions {
     display: grid;
-    gap: 10px;
+    gap: 14px;
+    margin-top: 22px;
   }
 
   .achievement-actions .cut-btn,
   .project-actions .cut-btn {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .achievement-actions .detail-link,
+  .project-actions .detail-link {
+    min-height: 44px;
+    padding: 10px 2px;
   }
 
   .footer {

@@ -258,23 +258,42 @@
 
   // Partikel seluruh halaman (di belakang section selain hero)
   if (siteCanvas) {
+    // Ponsel: partikel lebih sedikit, tanpa glow, dan resolusi kanvas
+    // diturunkan supaya gulir tidak tersendat.
+    const siteMobile = window.innerWidth < 768;
     const siteField = createField(siteCanvas, {
       getSize: () => ({ width: window.innerWidth, height: window.innerHeight }),
-      density: 24000,
-      maxCount: 62,
-      minCount: 22,
+      density: siteMobile ? 32000 : 24000,
+      maxCount: siteMobile ? 34 : 62,
+      minCount: siteMobile ? 14 : 22,
       parallax: 12,
       rise: 1,
       drift: 0.11,
       minAlpha: 0.22,
       alphaRange: 0.5,
       maxRadius: 3.2,
-      glowRadius: 2.4,
+      glowRadius: siteMobile ? 99 : 2.4,
+      dprCap: siteMobile ? 1.25 : 1.75,
     });
 
     if (siteField) {
       fields.push(siteField);
       window.addEventListener('resize', () => siteField.resize());
+
+      // Hentikan animasi selama jari menggulir, lanjutkan saat berhenti.
+      // Ini membuat gerakan gulir terasa jauh lebih ringan di ponsel.
+      let resumeTimer = 0;
+      window.addEventListener(
+        'scroll',
+        () => {
+          siteField.stop();
+          clearTimeout(resumeTimer);
+          resumeTimer = window.setTimeout(function () {
+            if (!document.hidden) siteField.start();
+          }, 180);
+        },
+        { passive: true }
+      );
 
       if (hero && !reduceMotion) {
         let scrollQueued = false;

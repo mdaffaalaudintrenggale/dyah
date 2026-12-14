@@ -11,8 +11,13 @@
   function syncViewportHeight() {
     const h =
       (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-    if (h) document.documentElement.style.setProperty('--vh', h + 'px');
+    // Hanya tulis bila benar-benar berubah; event visualViewport ikut
+    // berdenyut saat menggulir dan bisa membuat halaman terasa tersendat.
+    if (!h || Math.abs(h - lastViewportHeight) < 1) return;
+    lastViewportHeight = h;
+    document.documentElement.style.setProperty('--vh', h + 'px');
   }
+  let lastViewportHeight = 0;
   syncViewportHeight();
   window.addEventListener('resize', syncViewportHeight);
   window.addEventListener('orientationchange', syncViewportHeight);
@@ -28,6 +33,10 @@
   // ---------- Navbar: versi fixed selalu terlihat; mode lama bisa sembunyi ----------
   const nav = document.getElementById('nav');
   const NAV_FIXED = document.body.getAttribute('data-nav-fixed') === 'true';
+  // Di layar ponsel navbar ikut menyelinap saat menggulir ke bawah agar
+  // tidak menutupi tombol/konten, lalu muncul lagi saat digulir ke atas.
+  const NAV_MOBILE =
+    window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
   let lastY = window.scrollY;
 
   const navReduceMotion =
@@ -73,12 +82,19 @@
     setNavSplit(y > 40);
 
     // Mode fixed: navbar tidak pernah disembunyikan agar tampilan mengunci.
-    if (!NAV_FIXED) {
-      if (y > 120 && y > lastY + 8) {
+    // Pengecualian di ponsel: sembunyikan saat menggulir turun, tampilkan
+    // saat menggulir naik supaya ruang baca terasa lega.
+    const canAutoHide = !NAV_FIXED || !!(NAV_MOBILE && NAV_MOBILE.matches);
+    const menuOpen = document.body.classList.contains('menu-open');
+
+    if (canAutoHide && !menuOpen) {
+      if (y > 150 && y > lastY + 10) {
         nav.classList.add('is-hidden');
-      } else if (y < lastY - 8 || y <= 120) {
+      } else if (y < lastY - 10 || y <= 150) {
         nav.classList.remove('is-hidden');
       }
+    } else {
+      nav.classList.remove('is-hidden');
     }
     lastY = y;
   }
@@ -86,6 +102,14 @@
   if (nav) {
     window.addEventListener('scroll', onScrollNav, { passive: true });
     window.addEventListener('resize', onScrollNav);
+    if (NAV_MOBILE) {
+      const onMobileChange = function () {
+        nav.classList.remove('is-hidden');
+        onScrollNav();
+      };
+      if (NAV_MOBILE.addEventListener) NAV_MOBILE.addEventListener('change', onMobileChange);
+      else if (NAV_MOBILE.addListener) NAV_MOBILE.addListener(onMobileChange);
+    }
     onScrollNav();
   }
 
@@ -97,6 +121,7 @@
   function setMenu(open) {
     mobileMenu.classList.toggle('is-open', open);
     nav.classList.toggle('is-open', open);
+    if (open) nav.classList.remove('is-hidden');
     document.body.classList.toggle('menu-open', open);
     if (menuBtn) {
       menuBtn.setAttribute('aria-expanded', String(open));
